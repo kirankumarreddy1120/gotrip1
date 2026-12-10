@@ -1,0 +1,73 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "user_traveller_01",
+      "fullName": "Ananya Rao",
+      "email": "ananya.rao@example.com",
+      "phone": "+91 98100 22556",
+      "role": "traveller",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "isVerified": true,
+      "preferences": {
+        "travelStyle": "Luxury",
+        "interests": ["Food", "Photography", "Wellness"],
+        "preferredRegions": ["Kerala", "Himachal Pradesh"]
+      },
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80"
+    },
+    {
+      "id": "user_driver_01",
+      "fullName": "Vikram Menon",
+      "email": "vikram.menon@gotrip.in",
+      "phone": "+91 90000 44444",
+      "role": "driver",
+      "city": "Kochi",
+      "state": "Kerala",
+      "isVerified": true,
+      "preferences": {
+        "travelStyle": "Premium",
+        "interests": ["Route optimization", "Long drives"],
+        "preferredRegions": ["Kerala", "Tamil Nadu"]
+      },
+      "avatar": "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?auto=format&fit=crop&w=200&q=80"
+    },
+    {
+      "id": "user_guide_01",
+      "fullName": "Aarav Nair",
+      "email": "aarav.nair@gotrip.in",
+      "phone": "+91 98765 11223",
+      "role": "guide",
+      "city": "Kochi",
+      "state": "Kerala",
+      "isVerified": true,
+      "preferences": {
+        "travelStyle": "Cultural",
+        "interests": ["Local history", "Food trails"],
+        "preferredRegions": ["Kerala", "Goa"]
+      },
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+    },
+    {
+      "id": "user_admin_01",
+      "fullName": "Nivedita Sharma",
+      "email": "nivedita.sharma@gotrip.in",
+      "phone": "+91 99888 11001",
+      "role": "admin",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "isVerified": true,
+      "preferences": {
+        "travelStyle": "Operational",
+        "interests": ["Analytics", "Ops"],
+        "preferredRegions": ["All"]
+      },
+      "avatar": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=200&q=80"
+    }
+  ],
+  "meta": {
+    "total": 4,
+    "generatedAt": "2026-07-28T10:00:00.000Z"
+  }
+}

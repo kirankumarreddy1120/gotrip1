@@ -1,0 +1,60 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "driver_01",
+      "fullName": "Vikram Menon",
+      "email": "vikram.menon@gotrip.in",
+      "phone": "+91 90000 44444",
+      "city": "Kochi",
+      "state": "Kerala",
+      "vehicleType": "Sedan",
+      "vehicleModel": "Toyota Etios",
+      "licenseNumber": "KL-07-AB-1234",
+      "rating": 4.9,
+      "reviewsCount": 186,
+      "pricePerKm": 14,
+      "serviceAreas": ["Kochi", "Alleppey", "Munnar"],
+      "availability": "Available",
+      "profileImage": "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": "driver_02",
+      "fullName": "Suresh Jangid",
+      "email": "suresh.jangid@gotrip.in",
+      "phone": "+91 91234 56789",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "vehicleType": "SUV",
+      "vehicleModel": "Innova Crysta",
+      "licenseNumber": "RJ-14-CD-5566",
+      "rating": 4.8,
+      "reviewsCount": 143,
+      "pricePerKm": 18,
+      "serviceAreas": ["Jaipur", "Udaipur", "Jaisalmer"],
+      "availability": "Available",
+      "profileImage": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": "driver_03",
+      "fullName": "Nitin Sharma",
+      "email": "nitin.sharma@gotrip.in",
+      "phone": "+91 97654 32109",
+      "city": "Shimla",
+      "state": "Himachal Pradesh",
+      "vehicleType": "SUV",
+      "vehicleModel": "Mahindra Scorpio",
+      "licenseNumber": "HP-03-EF-9988",
+      "rating": 4.7,
+      "reviewsCount": 112,
+      "pricePerKm": 16,
+      "serviceAreas": ["Shimla", "Manali", "Dharamshala"],
+      "availability": "Busy",
+      "profileImage": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80"
+    }
+  ],
+  "meta": {
+    "total": 3,
+    "generatedAt": "2026-07-28T10:00:00.000Z"
+  }
+}

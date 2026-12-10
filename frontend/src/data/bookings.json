@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "booking_1001",
+      "userId": "user_traveller_01",
+      "packageId": "pkg_kerala_premium",
+      "destinationId": "dest_kerala",
+      "guideId": "guide_01",
+      "driverId": "driver_01",
+      "status": "Confirmed",
+      "travelDate": "2026-08-12",
+      "returnDate": "2026-08-17",
+      "travellers": 2,
+      "amount": 58900,
+      "currency": "INR",
+      "paymentStatus": "Paid",
+      "createdAt": "2026-07-18T10:15:00.000Z"
+    },
+    {
+      "id": "booking_1002",
+      "userId": "user_traveller_01",
+      "packageId": "pkg_rajasthan_royal",
+      "destinationId": "dest_rajasthan",
+      "guideId": "guide_02",
+      "driverId": "driver_02",
+      "status": "Pending",
+      "travelDate": "2026-09-03",
+      "returnDate": "2026-09-11",
+      "travellers": 4,
+      "amount": 74800,
+      "currency": "INR",
+      "paymentStatus": "Pending",
+      "createdAt": "2026-07-22T12:40:00.000Z"
+    },
+    {
+      "id": "booking_1003",
+      "userId": "user_traveller_01",
+      "packageId": "pkg_himachal_mountain",
+      "destinationId": "dest_himachal",
+      "guideId": "guide_03",
+      "driverId": "driver_03",
+      "status": "Completed",
+      "travelDate": "2026-06-10",
+      "returnDate": "2026-06-15",
+      "travellers": 3,
+      "amount": 51200,
+      "currency": "INR",
+      "paymentStatus": "Refunded",
+      "createdAt": "2026-05-30T08:20:00.000Z"
+    }
+  ],
+  "meta": {
+    "total": 3,
+    "generatedAt": "2026-07-28T10:00:00.000Z"
+  }
+}

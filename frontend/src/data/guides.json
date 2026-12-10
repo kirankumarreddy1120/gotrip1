@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "guide_01",
+      "fullName": "Aarav Nair",
+      "email": "aarav.nair@gotrip.in",
+      "phone": "+91 98765 11223",
+      "city": "Kochi",
+      "state": "Kerala",
+      "speciality": "Backwater & Heritage Tours",
+      "languages": ["English", "Hindi", "Malayalam"],
+      "experienceYears": 8,
+      "rating": 4.9,
+      "reviewsCount": 154,
+      "pricePerDay": 3200,
+      "availability": "Available",
+      "profileImage": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": "guide_02",
+      "fullName": "Meera Singh",
+      "email": "meera.singh@gotrip.in",
+      "phone": "+91 99887 44321",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "speciality": "Royal Heritage Walks",
+      "languages": ["English", "Hindi", "Rajasthani"],
+      "experienceYears": 10,
+      "rating": 4.8,
+      "reviewsCount": 201,
+      "pricePerDay": 2800,
+      "availability": "Busy",
+      "profileImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80"
+    },
+    {
+      "id": "guide_03",
+      "fullName": "Rohan Thakur",
+      "email": "rohan.thakur@gotrip.in",
+      "phone": "+91 98111 22334",
+      "city": "Manali",
+      "state": "Himachal Pradesh",
+      "speciality": "Adventure & Trekking",
+      "languages": ["English", "Hindi", "Punjabi"],
+      "experienceYears": 7,
+      "rating": 4.7,
+      "reviewsCount": 118,
+      "pricePerDay": 2600,
+      "availability": "Available",
+      "profileImage": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80"
+    }
+  ],
+  "meta": {
+    "total": 3,
+    "generatedAt": "2026-07-28T10:00:00.000Z"
+  }
+}

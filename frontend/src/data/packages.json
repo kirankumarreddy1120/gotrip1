@@ -1,0 +1,82 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "pkg_kerala_premium",
+      "slug": "kerala-premium-houseboat-retreat",
+      "title": "Kerala Premium Houseboat Retreat",
+      "destinationId": "dest_kerala",
+      "durationDays": 5,
+      "priceFrom": 28900,
+      "currency": "INR",
+      "coverImage": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80",
+      "highlights": ["Luxury houseboat", "Munnar stay", "Private transfers"],
+      "includes": ["Airport pickup", "Breakfast", "Houseboat dinner"],
+      "excludes": ["Flight tickets", "Personal shopping"],
+      "rating": 4.9,
+      "reviewsCount": 128,
+      "tripType": "Luxury",
+      "travelers": "Couples & Families",
+      "difficulty": "Easy",
+      "isFeatured": true,
+      "itinerary": [
+        { "day": 1, "title": "Arrival in Kochi", "description": "Private transfer and sunset cruise along Marine Drive." },
+        { "day": 2, "title": "Alleppey Houseboat", "description": "Cruise through the backwaters with local meals and village visits." },
+        { "day": 3, "title": "Munnar", "description": "Tea estate stay and panoramic viewpoints." },
+        { "day": 4, "title": "Thekkady", "description": "Boat safari and spice garden tour." }
+      ]
+    },
+    {
+      "id": "pkg_rajasthan_royal",
+      "slug": "rajasthan-royal-heritage-journey",
+      "title": "Rajasthan Royal Heritage Journey",
+      "destinationId": "dest_rajasthan",
+      "durationDays": 8,
+      "priceFrom": 36500,
+      "currency": "INR",
+      "coverImage": "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=80",
+      "highlights": ["Palace stays", "Desert camp", "Cultural folk show"],
+      "includes": ["Heritage hotels", "Guided sightseeing", "Desert safari"],
+      "excludes": ["Lunch on travel days", "Camera fees"],
+      "rating": 4.8,
+      "reviewsCount": 214,
+      "tripType": "Cultural",
+      "travelers": "Groups & Couples",
+      "difficulty": "Moderate",
+      "isFeatured": true,
+      "itinerary": [
+        { "day": 1, "title": "Jaipur arrival", "description": "Amber Fort and local bazaar experience." },
+        { "day": 2, "title": "Udaipur", "description": "Lake Pichola boat ride and palace evening." },
+        { "day": 3, "title": "Jaisalmer", "description": "Desert camp under the stars." }
+      ]
+    },
+    {
+      "id": "pkg_himachal_mountain",
+      "slug": "himachal-mountain-adventure",
+      "title": "Himachal Mountain Adventure",
+      "destinationId": "dest_himachal",
+      "durationDays": 6,
+      "priceFrom": 24800,
+      "currency": "INR",
+      "coverImage": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80",
+      "highlights": ["Adventure activities", "Mountain stays", "Scenic train route"],
+      "includes": ["Adventure gear", "Local guide", "Breakfast"],
+      "excludes": ["Personal insurance", "Alcohol"],
+      "rating": 4.7,
+      "reviewsCount": 97,
+      "tripType": "Adventure",
+      "travelers": "Friends & Solo",
+      "difficulty": "Challenging",
+      "isFeatured": false,
+      "itinerary": [
+        { "day": 1, "title": "Shimla arrival", "description": "Ridge walk and local market visit." },
+        { "day": 2, "title": "Paragliding", "description": "Adventure day in Solang Valley." },
+        { "day": 3, "title": "Dharamshala", "description": "Monastery visit and café hopping." }
+      ]
+    }
+  ],
+  "meta": {
+    "total": 3,
+    "generatedAt": "2026-07-28T10:00:00.000Z"
+  }
+}

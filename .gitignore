@@ -1,0 +1,10 @@
+﻿**/node_modules/
+**/dist/
+/.venv/
+/.idea/
+/mobile/resolved-config.json
+
+# Environment secrets
+.env
+.env.*
+!.env.example

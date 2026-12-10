@@ -1,0 +1,63 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "dest_kerala",
+      "name": "Kerala",
+      "slug": "kerala",
+      "state": "Kerala",
+      "region": "South India",
+      "description": "A tropical paradise known for backwaters, houseboats, tea plantations, and serene coastal escapes.",
+      "image": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80",
+      "highlights": ["Alleppey Houseboats", "Munnar Tea Gardens", "Thekkady Wildlife"],
+      "bestTimeToVisit": "October - March",
+      "averageStayDays": 6,
+      "rating": 4.9,
+      "popularityScore": 95,
+      "activities": ["Houseboat stay", "Ayurvedic spa", "Wildlife safari"],
+      "coordinates": { "lat": 10.8505, "lng": 76.2711 },
+      "priceRange": { "min": 18000, "max": 45000, "currency": "INR" },
+      "tags": ["Backwaters", "Beach", "Wellness"]
+    },
+    {
+      "id": "dest_rajasthan",
+      "name": "Rajasthan",
+      "slug": "rajasthan",
+      "state": "Rajasthan",
+      "region": "North India",
+      "description": "Royal forts, desert safaris, vibrant bazaars, and palatial stays define this iconic state.",
+      "image": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80",
+      "highlights": ["Jaipur Palace Trail", "Jaisalmer Desert Camp", "Udaipur Lakes"],
+      "bestTimeToVisit": "November - February",
+      "averageStayDays": 8,
+      "rating": 4.8,
+      "popularityScore": 93,
+      "activities": ["Desert safari", "Cultural walk", "Heritage stay"],
+      "coordinates": { "lat": 26.9124, "lng": 75.7873 },
+      "priceRange": { "min": 22000, "max": 60000, "currency": "INR" },
+      "tags": ["Heritage", "Desert", "Royalty"]
+    },
+    {
+      "id": "dest_himachal",
+      "name": "Himachal Pradesh",
+      "slug": "himachal-pradesh",
+      "state": "Himachal Pradesh",
+      "region": "North India",
+      "description": "Snow-clad peaks, pine forests, and charming hill stations make this a perfect mountain escape.",
+      "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
+      "highlights": ["Shimla Ridge", "Manali Adventure", "Dharamshala Monastery"],
+      "bestTimeToVisit": "March - June",
+      "averageStayDays": 7,
+      "rating": 4.7,
+      "popularityScore": 90,
+      "activities": ["River rafting", "Paragliding", "Trekking"],
+      "coordinates": { "lat": 31.1048, "lng": 77.1734 },
+      "priceRange": { "min": 16000, "max": 42000, "currency": "INR" },
+      "tags": ["Mountains", "Adventure", "Scenic"]
+    }
+  ],
+  "meta": {
+    "total": 3,
+    "generatedAt": "2026-07-28T10:00:00.000Z"
+  }
+}

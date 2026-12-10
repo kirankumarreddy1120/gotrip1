@@ -1,0 +1,39 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "review_01",
+      "userId": "user_traveller_01",
+      "targetType": "package",
+      "targetId": "pkg_kerala_premium",
+      "rating": 5,
+      "comment": "The houseboat stay and local guide made the trip feel truly premium and effortless.",
+      "createdAt": "2026-07-14T06:20:00.000Z",
+      "authorName": "Ananya Rao"
+    },
+    {
+      "id": "review_02",
+      "userId": "user_traveller_01",
+      "targetType": "guide",
+      "targetId": "guide_02",
+      "rating": 4,
+      "comment": "Great knowledge of forts and local history, though the pace was a bit brisk.",
+      "createdAt": "2026-06-28T09:10:00.000Z",
+      "authorName": "Ananya Rao"
+    },
+    {
+      "id": "review_03",
+      "userId": "user_traveller_01",
+      "targetType": "driver",
+      "targetId": "driver_03",
+      "rating": 5,
+      "comment": "Safe and courteous driver with excellent route planning through the hills.",
+      "createdAt": "2026-06-15T18:45:00.000Z",
+      "authorName": "Ananya Rao"
+    }
+  ],
+  "meta": {
+    "total": 3,
+    "generatedAt": "2026-07-28T10:00:00.000Z"
+  }
+}
