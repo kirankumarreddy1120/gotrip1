@@ -28,7 +28,7 @@ const categories = [
   { label: 'Road Trip', icon: '🚗', description: 'Open roads' }
 ];
 
-const destinations = mockServices.getDestinations().slice(0, 3).map((item) => ({
+const destinations = mockServices.getDestinations().map((item) => ({
   title: item.name,
   description: item.description,
   image: item.image,
