@@ -6,6 +6,7 @@ import TripSummaryCard from '../../components/tripplanner/TripSummaryCard';
 import { useApp } from '../../hooks/useApp';
 import { useAdvancedTripFeatures } from '../../hooks/useAdvancedTripFeatures';
 import { useTravellerApi, travellerApi } from '../../hooks/useTravellerApi';
+import { stateTouristPlaces } from '../../data/locationData';
 
 interface Stop {
   id: number;
@@ -222,8 +223,35 @@ export default function TripPlannerPage() {
     return [...fromDestinations, ...fromPlaces];
   }, [destinationList, touristPlaces]);
 
+  const statePlaces = stateTouristPlaces[source] ?? [];
+  const stateStops = useMemo<Stop[]>(() => statePlaces.map((name, index) => ({
+    id: index + 1,
+    name,
+    state: source,
+    description: `Explore ${name}, one of the featured tourist destinations in ${source}.`,
+    gallery: [
+      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80',
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80'
+    ],
+    distance: index === 0 ? 'Start' : `${index * 85} km`,
+    time: `${index * 1.5} hrs`,
+    rating: '4.7',
+    fee: '₹50',
+    season: 'Year-round',
+    hours: '8 AM - 8 PM',
+    stay: index === 0 ? 'Start stop' : '1 night',
+    weather: '24°C',
+    crowdLevel: 'Moderate',
+    difficulty: 'Easy',
+    recommendedDuration: '2-4 hrs',
+    foodAvailability: 'Good',
+    parkingAvailability: 'Available'
+  })), [source, statePlaces]);
+
   const [selectedIds, setSelectedIds] = useState<number[]>([1, 2, 3, 4, 5]);
-  const itineraryStops = apiStops.length > 0 ? apiStops : stops;
+  const itineraryStops = stateStops.length > 0 ? stateStops : apiStops.length > 0 ? apiStops : stops;
   const selectedStopNames = useMemo(() => itineraryStops.filter((stop) => selectedIds.includes(stop.id)).map((stop) => stop.name), [itineraryStops, selectedIds]);
   const { routeData, recommendations } = useAdvancedTripFeatures(source, destination, selectedStopNames);
 
@@ -306,7 +334,7 @@ export default function TripPlannerPage() {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-600">Travel route</p>
-                  <h2 className="mt-2 text-2xl font-semibold text-slate-900">{`${source} → ${stops.map((stop) => stop.name).join(' → ')} → ${destination}`}</h2>
+                  <h2 className="mt-2 text-2xl font-semibold text-slate-900">{`${source} → ${itineraryStops.map((stop) => stop.name).join(' → ')} → ${destination}`}</h2>
                 </div>
                 <div className="rounded-full border border-cyan-100 bg-cyan-50 px-3 py-2 text-sm font-semibold text-cyan-700">
                   Beautiful timeline cards

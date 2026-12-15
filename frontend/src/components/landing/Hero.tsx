@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { indiaLocations, stateTouristPlaces } from '../../data/locationData';
 
 const headlineWords = ['Explore', 'Incredible', 'India', 'with', 'GoTrip'];
 const stats = [
@@ -15,54 +16,15 @@ export default function Hero() {
   const [isSearching, setIsSearching] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [source, setSource] = useState('Telangana');
-  const [destination, setDestination] = useState('Goa');
+  const [destination, setDestination] = useState('Hyderabad');
   const [date, setDate] = useState('');
   const [travellers, setTravellers] = useState(2);
   const [focusedField, setFocusedField] = useState<'source' | 'destination' | null>(null);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [showSourceSuggestions, setShowSourceSuggestions] = useState(false);
 
-  const indiaLocations = [
-    'Andhra Pradesh',
-    'Arunachal Pradesh',
-    'Assam',
-    'Bihar',
-    'Chhattisgarh',
-    'Goa',
-    'Gujarat',
-    'Haryana',
-    'Himachal Pradesh',
-    'Jharkhand',
-    'Karnataka',
-    'Kerala',
-    'Madhya Pradesh',
-    'Maharashtra',
-    'Manipur',
-    'Meghalaya',
-    'Mizoram',
-    'Nagaland',
-    'Odisha',
-    'Punjab',
-    'Rajasthan',
-    'Sikkim',
-    'Tamil Nadu',
-    'Telangana',
-    'Tripura',
-    'Uttar Pradesh',
-    'Uttarakhand',
-    'West Bengal',
-    'Andaman and Nicobar Islands',
-    'Chandigarh',
-    'Dadra and Nagar Haveli and Daman and Diu',
-    'Delhi (NCT)',
-    'Jammu and Kashmir',
-    'Ladakh',
-    'Lakshadweep',
-    'Puducherry'
-  ];
-
   const sourceOptions = indiaLocations;
-  const destinationOptions = indiaLocations;
+  const destinationOptions = stateTouristPlaces[source] ?? [];
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -97,8 +59,22 @@ export default function Hero() {
   };
 
   const handleSwap = () => {
-    setSource(destination);
-    setDestination(source);
+    const destinationState = Object.entries(stateTouristPlaces).find(([, places]) =>
+      places.includes(destination)
+    )?.[0];
+    const destinationPlace = stateTouristPlaces[source]?.[0];
+    if (destinationState) {
+      setSource(destinationState);
+    }
+    if (destinationPlace) {
+      setDestination(destinationPlace);
+    }
+  };
+
+  const handleSelectSource = (place: string) => {
+    setSource(place);
+    setDestination(stateTouristPlaces[place]?.[0] ?? '');
+    setShowSourceSuggestions(false);
   };
 
   const handleSelectDestination = (place: string) => {
@@ -215,7 +191,12 @@ export default function Hero() {
                         onChange={(event) => {
                           setSource(event.target.value);
                           setShowSourceSuggestions(true);
+                          const exactState = stateTouristPlaces[event.target.value];
+                          if (exactState) {
+                            setDestination(exactState[0]);
+                          }
                         }}
+                        readOnly
                         onFocus={() => {
                           setFocusedField('source');
                           setShowSourceSuggestions(true);
@@ -228,7 +209,7 @@ export default function Hero() {
                     {showSourceSuggestions && (
                       <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-2 max-h-44 overflow-y-auto rounded-xl border border-white/10 bg-slate-900/95 p-2 text-sm shadow-lg" role="listbox" aria-label="Source cities">
                         {sourceOptions.filter((place) => place.toLowerCase().includes(source.toLowerCase())).map((place) => (
-                          <button key={place} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => { setSource(place); setShowSourceSuggestions(false); }} className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-slate-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+                          <button key={place} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => handleSelectSource(place)} className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-slate-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
                             <span>{place}</span>
                             <span className="text-cyan-300">Source</span>
                           </button>
@@ -256,6 +237,7 @@ export default function Hero() {
                           setDestination(event.target.value);
                           setShowSuggestions(true);
                         }}
+                        readOnly
                         onFocus={() => {
                           setFocusedField('destination');
                           setShowSuggestions(true);
