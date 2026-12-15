@@ -8,6 +8,8 @@ import { calculatePaymentBreakdown } from '../../utils/paymentFlow';
 interface PaymentSummaryState {
   selectedPlaces?: string[];
   route?: string;
+  travelDate?: string;
+  travellers?: string | number;
   selectedCab?: {
     name?: string;
     driverName?: string;
@@ -154,6 +156,7 @@ export default function PaymentPage() {
       addNotification('Payment successful', 'Your payment was completed successfully.');
       addNotification('Driver assigned', `Driver ${booking.selectedCab?.driverName ?? state.selectedCab?.driverName ?? selectedCab?.driverName ?? 'Meera Rao'} is ready for your pickup.`);
       addNotification('Guide assigned', `Guide ${booking.selectedGuide?.name ?? state.selectedGuide?.name ?? selectedGuide?.name ?? 'Sowmya Reddy'} is assigned to your trip.`);
+      addNotification('Trip reminder', 'One trip reminder is set for your upcoming travel day.');
       setIsCheckoutOpen(false);
       navigate('/booking-success', {
         state: {
@@ -165,6 +168,11 @@ export default function PaymentPage() {
           paymentMethod,
           bookingId: createdBookingId,
           paymentId,
+          selectedPlaces: booking.selectedPlaces,
+          travelDate: booking.travelDate,
+          travellers: booking.travellers,
+          totalDistance: booking.totalDistance,
+          totalDays: booking.totalDays,
           paymentStatus: (confirmation?.paymentStatus as string | undefined) || 'paid'
         }
       });

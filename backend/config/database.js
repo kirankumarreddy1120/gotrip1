@@ -6,6 +6,49 @@ const { MONGODB_URI, NODE_ENV } = require('./env');
 
 mongoose.set('strictQuery', true);
 
+function normalizeMongoUri(uri) {
+  if (!uri) {
+    return uri;
+  }
+
+  const schemeIndex = uri.indexOf('://');
+  if (schemeIndex < 0) {
+    return uri;
+  }
+
+  const protocol = uri.slice(0, schemeIndex);
+  const rest = uri.slice(schemeIndex + 3);
+  const separatorIndex = rest.lastIndexOf('@');
+  if (separatorIndex < 0) {
+    return uri;
+  }
+
+  const credentials = rest.slice(0, separatorIndex);
+  const hostAndOptions = rest.slice(separatorIndex + 1);
+  const credentialSeparator = credentials.indexOf(':');
+  if (credentialSeparator < 0) {
+    return uri;
+  }
+
+  const username = credentials.slice(0, credentialSeparator);
+  let password = credentials.slice(credentialSeparator + 1);
+  try {
+    password = decodeURIComponent(password);
+  } catch {
+    // Keep the raw password when it is not already URI-encoded.
+  }
+
+  const queryIndex = hostAndOptions.indexOf('?');
+  const hostSection = queryIndex >= 0 ? hostAndOptions.slice(0, queryIndex) : hostAndOptions;
+  const query = queryIndex >= 0 ? hostAndOptions.slice(queryIndex) : '';
+  const slashIndex = hostSection.indexOf('/');
+  const host = slashIndex >= 0 ? hostSection.slice(0, slashIndex) : hostSection;
+  const configuredDatabase = slashIndex >= 0 ? hostSection.slice(slashIndex + 1) : '';
+  const database = configuredDatabase || 'gotrip';
+
+  return `${protocol}://${encodeURIComponent(username)}:${encodeURIComponent(password)}@${host}/${database}${query}`;
+}
+
 const mongoOptions = {
   serverSelectionTimeoutMS: 10000,
   autoIndex: NODE_ENV !== 'production',
@@ -58,13 +101,18 @@ async function connectDatabase() {
   });
 
   try {
-    await mongoose.connect(MONGODB_URI, mongoOptions);
+    await mongoose.connect(normalizeMongoUri(MONGODB_URI), mongoOptions);
     if (NODE_ENV !== 'production') {
       await seedDemoUsers();
     }
   } catch (error) {
+    const errorMessage = error.message || '';
     const canUseLocalFallback = NODE_ENV !== 'production' &&
-      (error.code === 'ENOTFOUND' || error.message.includes('ENOTFOUND') || error.message.includes('querySrv'));
+      (
+        error.code === 'ENOTFOUND' ||
+        errorMessage.includes('ENOTFOUND') ||
+        errorMessage.includes('querySrv')
+      );
 
     if (!canUseLocalFallback) {
       console.error('MongoDB connection failed:', error.message);

@@ -125,7 +125,13 @@ function buildPaymentDetails(payment) {
 }
 
 async function getPaymentById(paymentId) {
-  const payment = await Payment.findOne({ paymentId }).populate('booking').populate('traveller').lean();
+  const payment = await Payment.findOne({ paymentId })
+    .populate({
+      path: 'booking',
+      populate: { path: 'selectedTouristPlaces', select: 'name placeName title' }
+    })
+    .populate('traveller')
+    .lean();
   if (!payment) {
     const error = new Error('Payment not found');
     error.statusCode = 404;

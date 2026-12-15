@@ -3,7 +3,7 @@ import { AppContext, type AppNotificationState } from './AppContext';
 import notificationService from '../api/notificationService';
 import { getAccessToken } from '../lib/authStorage';
 
-export type NotificationType = 'Booking confirmed' | 'Driver assigned' | 'Guide assigned' | 'Payment successful' | 'Trip reminder' | 'Profile updated' | 'Booking update failed' | 'Payment update failed' | 'Invoice unavailable' | 'Invoice downloaded' | 'Invoice download failed';
+export type NotificationType = 'Booking confirmed' | 'Driver assigned' | 'Guide assigned' | 'Payment successful' | 'Trip reminder' | 'Profile updated' | 'Booking update failed' | 'Payment update failed' | 'Invoice unavailable' | 'Invoice downloaded' | 'Invoice download failed' | 'Ticket downloaded';
 
 export interface NotificationItem {
   id: string;
@@ -39,7 +39,8 @@ const defaultMessages: Record<NotificationType, string> = {
   'Payment update failed': 'We could not complete your payment yet. Please try again.',
   'Invoice unavailable': 'Payment details were not received yet.',
   'Invoice downloaded': 'Your invoice has been downloaded successfully.',
-  'Invoice download failed': 'We could not download the invoice right now.'
+  'Invoice download failed': 'We could not download the invoice right now.',
+  'Ticket downloaded': 'Your travel ticket was downloaded successfully.'
 };
 
 function createNotification(type: NotificationType, customMessage?: string): NotificationItem {

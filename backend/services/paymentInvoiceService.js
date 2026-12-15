@@ -27,6 +27,16 @@ function createPaymentInvoice({ payment }) {
   doc.text('Booking Details');
   doc.text(`Booking ID: ${payment.booking?.bookingId || 'N/A'}`);
   doc.text(`Route: ${payment.booking?.source || 'N/A'} → ${payment.booking?.destination || 'N/A'}`);
+  doc.text(`Travel Start: ${payment.booking?.travelStartDate ? new Date(payment.booking.travelStartDate).toLocaleDateString() : 'N/A'}`);
+  doc.text(`Travel End: ${payment.booking?.travelEndDate ? new Date(payment.booking.travelEndDate).toLocaleDateString() : 'N/A'}`);
+  doc.text(`Duration: ${payment.booking?.totalDays || 'N/A'} day(s)`);
+  doc.text(`Cab: ${payment.booking?.cabType || 'N/A'}`);
+  doc.text(`Guide Language: ${payment.booking?.guideLanguage || 'N/A'}`);
+  doc.text(`Distance: ${Number(payment.booking?.totalDistance || 0)} km`);
+  const touristPlaces = Array.isArray(payment.booking?.selectedTouristPlaces)
+    ? payment.booking.selectedTouristPlaces.map((place) => place?.name || place?.placeName || place?.title || place?._id?.toString()).filter(Boolean)
+    : [];
+  doc.text(`Selected Places: ${touristPlaces.length ? touristPlaces.join(', ') : 'As per itinerary'}`);
   doc.moveDown(0.8);
 
   doc.text('Payment Details');
@@ -35,6 +45,8 @@ function createPaymentInvoice({ payment }) {
   doc.text(`Discount: ${Number(payment.discount || 0).toFixed(2)}`);
   doc.text(`Total: ${Number(payment.grandTotal || 0).toFixed(2)}`);
   doc.text(`Status: ${payment.paymentStatus || 'pending'}`);
+  doc.text(`Payment Method: ${payment.transaction?.paymentMethod || 'N/A'}`);
+  doc.text(`Transaction ID: ${payment.transaction?.transactionId || 'N/A'}`);
   doc.moveDown(1);
 
   doc.text('Thank you for choosing GoTrip.');
