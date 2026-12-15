@@ -46,15 +46,35 @@ export default function LoginPage() {
         return;
       }
 
+      const loginState = location.state as {
+        redirectTo?: string;
+        bookingState?: Record<string, unknown>;
+        role?: string;
+        explicitRoleSignIn?: boolean;
+      } | null;
+
+      if (loginState?.explicitRoleSignIn && loginState.role) {
+        const accountRole = user.role?.toString().toLowerCase();
+        const selectedRole = loginState.role.toLowerCase();
+        if (accountRole !== selectedRole) {
+          setError(`This account is registered as ${accountRole || 'another role'}. Choose the matching sign-in option.`);
+          return;
+        }
+      }
+
       login(user, accessToken, refreshToken);
 
-      const loginState = location.state as { redirectTo?: string; bookingState?: Record<string, unknown> } | null;
       if (loginState?.redirectTo) {
         navigate(loginState.redirectTo, { state: loginState.bookingState });
         return;
       }
 
-      navigate(getRoleRedirectPath(user.role));
+      if (loginState?.explicitRoleSignIn) {
+        navigate(getRoleRedirectPath(user.role));
+        return;
+      }
+
+      navigate('/');
     } catch (err: any) {
       const message = err?.response?.data?.error?.message || err?.response?.data?.message || 'Invalid email or password.';
       setError(message);

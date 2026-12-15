@@ -4,6 +4,7 @@ import RoleSelectionCard from '../../components/auth/RoleSelectionCard';
 const roles = [
   {
     title: 'Traveller',
+    loginRole: 'traveller',
     description: 'Plan your ideal getaway, book stays, rides, and local experiences in one place.',
     illustration: '🧳',
     accent: 'bg-cyan-50 text-cyan-700',
@@ -11,6 +12,7 @@ const roles = [
   },
   {
     title: 'Cab Driver',
+    loginRole: 'driver',
     description: 'Accept ride requests, manage your schedule, and grow your travel business.',
     illustration: '🚖',
     accent: 'bg-amber-50 text-amber-700',
@@ -18,6 +20,7 @@ const roles = [
   },
   {
     title: 'Tour Guide',
+    loginRole: 'guide',
     description: 'Showcase your expertise, connect with travelers, and manage guided trips.',
     illustration: '🗺️',
     accent: 'bg-emerald-50 text-emerald-700',
@@ -49,14 +52,14 @@ export default function LoginSelectionPage() {
               description={role.description}
               illustration={role.illustration}
               accent={role.accent}
-              onLogin={() => navigate('/login')}
+              onLogin={() => navigate('/login', { state: { role: role.loginRole, explicitRoleSignIn: true } })}
               onRegister={() => navigate(role.registerPath)}
             />
           ))}
         </div>
 
         <div className="mt-8 flex justify-center">
-          <button onClick={() => navigate('/login')} className="text-sm font-medium text-slate-600 transition hover:text-cyan-600">
+          <button onClick={() => navigate('/login', { state: { role: 'admin', explicitRoleSignIn: true } })} className="text-sm font-medium text-slate-600 transition hover:text-cyan-600">
             Admin Login →
           </button>
         </div>

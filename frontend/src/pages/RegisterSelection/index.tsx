@@ -49,7 +49,7 @@ export default function RegisterSelectionPage() {
               description={role.description}
               illustration={role.illustration}
               accent={role.accent}
-              onLogin={() => navigate('/login')}
+              onLogin={() => navigate('/login', { state: { role: role.title === 'Traveller' ? 'traveller' : role.title === 'Cab Driver' ? 'driver' : 'guide', explicitRoleSignIn: true } })}
               onRegister={() => navigate(role.registerPath)}
             />
           ))}
