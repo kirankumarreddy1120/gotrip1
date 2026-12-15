@@ -14,14 +14,55 @@ export default function Hero() {
   const navigate = useNavigate();
   const [isSearching, setIsSearching] = useState(false);
   const [scrollY, setScrollY] = useState(0);
-  const [source, setSource] = useState('Delhi');
+  const [source, setSource] = useState('Telangana');
   const [destination, setDestination] = useState('Goa');
   const [date, setDate] = useState('');
   const [travellers, setTravellers] = useState(2);
   const [focusedField, setFocusedField] = useState<'source' | 'destination' | null>(null);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [showSourceSuggestions, setShowSourceSuggestions] = useState(false);
 
-  const destinationOptions = ['Goa', 'Jaipur', 'Udaipur', 'Manali', 'Kerala', 'Rishikesh', 'Leh'];
+  const indiaLocations = [
+    'Andhra Pradesh',
+    'Arunachal Pradesh',
+    'Assam',
+    'Bihar',
+    'Chhattisgarh',
+    'Goa',
+    'Gujarat',
+    'Haryana',
+    'Himachal Pradesh',
+    'Jharkhand',
+    'Karnataka',
+    'Kerala',
+    'Madhya Pradesh',
+    'Maharashtra',
+    'Manipur',
+    'Meghalaya',
+    'Mizoram',
+    'Nagaland',
+    'Odisha',
+    'Punjab',
+    'Rajasthan',
+    'Sikkim',
+    'Tamil Nadu',
+    'Telangana',
+    'Tripura',
+    'Uttar Pradesh',
+    'Uttarakhand',
+    'West Bengal',
+    'Andaman and Nicobar Islands',
+    'Chandigarh',
+    'Dadra and Nagar Haveli and Daman and Diu',
+    'Delhi (NCT)',
+    'Jammu and Kashmir',
+    'Ladakh',
+    'Lakshadweep',
+    'Puducherry'
+  ];
+
+  const sourceOptions = indiaLocations;
+  const destinationOptions = indiaLocations;
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -171,13 +212,29 @@ export default function Hero() {
                         autoComplete="off"
                         aria-label="Source city"
                         value={source}
-                        onChange={(event) => setSource(event.target.value)}
-                        onFocus={() => setFocusedField('source')}
-                        onBlur={() => setFocusedField(null)}
+                        onChange={(event) => {
+                          setSource(event.target.value);
+                          setShowSourceSuggestions(true);
+                        }}
+                        onFocus={() => {
+                          setFocusedField('source');
+                          setShowSourceSuggestions(true);
+                        }}
+                        onBlur={() => window.setTimeout(() => setShowSourceSuggestions(false), 120)}
                         className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-400"
                         placeholder="From"
                       />
                     </div>
+                    {showSourceSuggestions && (
+                      <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-2 max-h-44 overflow-y-auto rounded-xl border border-white/10 bg-slate-900/95 p-2 text-sm shadow-lg" role="listbox" aria-label="Source cities">
+                        {sourceOptions.filter((place) => place.toLowerCase().includes(source.toLowerCase())).map((place) => (
+                          <button key={place} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => { setSource(place); setShowSourceSuggestions(false); }} className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-slate-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+                            <span>{place}</span>
+                            <span className="text-cyan-300">Source</span>
+                          </button>
+                        ))}
+                      </motion.div>
+                    )}
                   </div>
                 </div>
 
@@ -209,7 +266,7 @@ export default function Hero() {
                       />
                     </div>
                     {showSuggestions && (
-                      <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-2 rounded-xl border border-white/10 bg-slate-900/85 p-2 text-sm shadow-lg" role="listbox" aria-label="Popular destinations">
+                      <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-2 max-h-44 overflow-y-auto rounded-xl border border-white/10 bg-slate-900/95 p-2 text-sm shadow-lg" role="listbox" aria-label="Destinations">
                         {destinationOptions.filter((place) => place.toLowerCase().includes(destination.toLowerCase())).map((place) => (
                           <button key={place} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => handleSelectDestination(place)} className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-slate-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
                             <span>{place}</span>

@@ -39,7 +39,8 @@ const destinations = mockServices.getDestinations().map((item) => ({
   days: `${item.averageStayDays - 1}-${item.averageStayDays + 1} days`,
   price: `₹${item.priceRange.min.toLocaleString('en-IN')}`,
   season: item.bestTimeToVisit,
-  category: item.tags[0] ?? 'Travel'
+  category: item.tags[0] ?? 'Travel',
+  categories: item.tags
 }));
 
 const features = [
@@ -279,7 +280,14 @@ export default function HomePage() {
     ? destinations.filter((destination) =>
         searchCategory === '' || destination.category.toLowerCase().includes(searchCategory.toLowerCase()) || destination.title.toLowerCase().includes(searchCategory.toLowerCase())
       )
-    : destinations.filter((destination) => destination.category === activeCategory && (searchCategory === '' || destination.category.toLowerCase().includes(searchCategory.toLowerCase()) || destination.title.toLowerCase().includes(searchCategory.toLowerCase())));
+    : destinations.filter((destination) =>
+        destination.categories.some((category) => category === activeCategory) &&
+        (
+          searchCategory === '' ||
+          destination.categories.some((category) => category.toLowerCase().includes(searchCategory.toLowerCase())) ||
+          destination.title.toLowerCase().includes(searchCategory.toLowerCase())
+        )
+      );
 
   const filteredGalleryImages = activeGalleryCategory === 'All'
     ? travelGalleryImages
