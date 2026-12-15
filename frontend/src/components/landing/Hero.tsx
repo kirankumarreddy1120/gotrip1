@@ -208,7 +208,7 @@ export default function Hero() {
                     </div>
                     {showSourceSuggestions && (
                       <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-2 max-h-44 overflow-y-auto rounded-xl border border-white/10 bg-slate-900/95 p-2 text-sm shadow-lg" role="listbox" aria-label="Source cities">
-                        {sourceOptions.filter((place) => place.toLowerCase().includes(source.toLowerCase())).map((place) => (
+                        {sourceOptions.map((place) => (
                           <button key={place} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => handleSelectSource(place)} className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-slate-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
                             <span>{place}</span>
                             <span className="text-cyan-300">Source</span>
@@ -249,7 +249,7 @@ export default function Hero() {
                     </div>
                     {showSuggestions && (
                       <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-2 max-h-44 overflow-y-auto rounded-xl border border-white/10 bg-slate-900/95 p-2 text-sm shadow-lg" role="listbox" aria-label="Destinations">
-                        {destinationOptions.filter((place) => place.toLowerCase().includes(destination.toLowerCase())).map((place) => (
+                        {destinationOptions.map((place) => (
                           <button key={place} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => handleSelectDestination(place)} className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-slate-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
                             <span>{place}</span>
                             <span className="text-cyan-300">Popular</span>
