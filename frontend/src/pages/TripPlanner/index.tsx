@@ -360,6 +360,7 @@ export default function TripPlannerPage() {
             budget={budget}
             fuel={fuel}
             hotelNights={hotelNights}
+            route={`${source} → ${destination}`}
           />
         </div>
       </div>

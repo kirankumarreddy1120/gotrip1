@@ -53,11 +53,12 @@ export default function BookingSummaryPage() {
   const grandTotal = subtotal + taxes;
   const selectedAttractions = (state.selectedPlaces && state.selectedPlaces.length > 0)
     ? state.selectedPlaces
-    : ['Hyderabad', 'Srisailam', 'Nagarjuna Sagar', 'Vijayawada', 'Visakhapatnam'];
+    : booking.selectedPlaces ?? [];
+  const route = state.route ?? booking.route ?? 'Route unavailable';
 
   useEffect(() => {
     const nextBooking = {
-      route: state.route ?? booking.route,
+      route,
       selectedPlaces: state.selectedPlaces ?? booking.selectedPlaces,
       totalDistance: state.totalDistance ?? booking.totalDistance,
       totalDays: state.totalDays ?? booking.totalDays,
@@ -106,7 +107,7 @@ export default function BookingSummaryPage() {
               <div className="mt-5 grid gap-4 md:grid-cols-2">
                 <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.06)]">
                   <p className="text-xs font-semibold uppercase tracking-[0.25em] text-slate-500">Route</p>
-                  <p className="mt-3 text-base font-semibold text-slate-900">{state.route ?? 'Hyderabad → Visakhapatnam'}</p>
+                  <p className="mt-3 text-base font-semibold text-slate-900">{route}</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.06)]">
                   <p className="text-xs font-semibold uppercase tracking-[0.25em] text-slate-500">Estimated travel days</p>

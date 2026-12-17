@@ -7,6 +7,7 @@ interface TripSummaryCardProps {
   budget: string;
   fuel: string;
   hotelNights: string;
+  route: string;
 }
 
 export default function TripSummaryCard({
@@ -15,7 +16,8 @@ export default function TripSummaryCard({
   totalDays,
   budget,
   fuel,
-  hotelNights
+  hotelNights,
+  route
 }: TripSummaryCardProps) {
   const navigate = useNavigate();
   const summaryItems = [
@@ -50,7 +52,7 @@ export default function TripSummaryCard({
             budget,
             fuel,
             hotelNights,
-            route: 'Hyderabad → Visakhapatnam'
+            route
           }
         })}
         className="mt-6 w-full rounded-full bg-cyan-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"

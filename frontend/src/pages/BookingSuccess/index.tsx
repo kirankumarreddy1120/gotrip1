@@ -39,7 +39,7 @@ export default function BookingSuccessPage() {
 
   const tripDetails = {
     bookingId,
-    route: state.route ?? booking.route ?? 'Hyderabad → Visakhapatnam',
+    route: state.route ?? booking.route ?? 'Route unavailable',
     travelDate: state.travelDate ?? booking.travelDate ?? 'To be confirmed',
     travellers: state.travellers ?? booking.travellers ?? '1',
     cab: state.selectedCab?.name ?? booking.selectedCab?.name ?? 'Sedan',
@@ -205,7 +205,7 @@ export default function BookingSuccessPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="rounded-[1.25rem] border border-slate-200 bg-white p-4">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-500">Route</p>
-                  <p className="mt-2 text-sm font-semibold text-slate-900">{state.route ?? 'Hyderabad → Visakhapatnam'}</p>
+                  <p className="mt-2 text-sm font-semibold text-slate-900">{tripDetails.route}</p>
                 </div>
                 <div className="rounded-[1.25rem] border border-slate-200 bg-white p-4">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-500">Amount paid</p>

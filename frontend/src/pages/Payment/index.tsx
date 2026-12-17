@@ -62,7 +62,7 @@ export default function PaymentPage() {
   }, [touristPlacesData]);
 
   const routeSegments = useMemo(() => {
-    const routeText = state.route ?? booking.route ?? 'Hyderabad → Visakhapatnam';
+    const routeText = state.route ?? booking.route ?? 'Route unavailable';
     return routeText.split('→').map((segment) => segment.trim()).filter(Boolean);
   }, [booking.route, state.route]);
 
@@ -277,7 +277,7 @@ export default function PaymentPage() {
               <div className="mt-4 space-y-3 text-sm text-slate-700">
                 <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
                   <span>Route</span>
-                  <span className="font-semibold text-slate-900">{state.route ?? 'Hyderabad → Visakhapatnam'}</span>
+                  <span className="font-semibold text-slate-900">{state.route ?? booking.route ?? 'Route unavailable'}</span>
                 </div>
                 <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
                   <span>Selected cab</span>

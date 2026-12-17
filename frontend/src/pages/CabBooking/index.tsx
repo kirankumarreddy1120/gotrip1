@@ -19,7 +19,8 @@ export default function CabBookingPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const tripSummary = (location.state as TripSummaryState | undefined) ?? {};
-  const { selectedCab: selectedCabFromContext, setSelectedCab, updateBooking } = useApp();
+  const { booking, selectedCab: selectedCabFromContext, setSelectedCab, updateBooking } = useApp();
+  const route = tripSummary.route ?? booking.route ?? 'Route unavailable';
   const [selectedCabId, setSelectedCabId] = useState<number>(selectedCabFromContext ? Number(selectedCabFromContext.id ?? 2) : 2);
   const [isConfirmed, setIsConfirmed] = useState(false);
   const [confirmedCabId, setConfirmedCabId] = useState<number | null>(null);
@@ -53,7 +54,7 @@ export default function CabBookingPage() {
     });
     updateBooking({
       status: 'pending',
-      route: tripSummary.route ?? 'Hyderabad → Visakhapatnam',
+      route,
       totalDistance: tripSummary.totalDistance,
       totalDays: tripSummary.totalDays,
       budget: tripSummary.budget,
@@ -122,7 +123,7 @@ export default function CabBookingPage() {
           </div>
 
           <BookingSummaryCard
-            route={tripSummary.route ?? 'Hyderabad → Visakhapatnam'}
+            route={route}
             selectedCab={{
               name: selectedCabOption.name,
               driverName: selectedCabOption.driverName,

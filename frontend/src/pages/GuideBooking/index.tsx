@@ -31,7 +31,8 @@ export default function GuideBookingPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const state = (location.state as TripSummaryState | undefined) ?? {};
-  const { selectedCab, selectedGuide, setSelectedGuide, updateBooking } = useApp();
+  const { booking, selectedCab, selectedGuide, setSelectedGuide, updateBooking } = useApp();
+  const route = state.route ?? booking.route ?? 'Route unavailable';
   const [selectedLanguage, setSelectedLanguage] = useState('English');
   const [selectedExperience, setSelectedExperience] = useState('Any');
   const [selectedRating, setSelectedRating] = useState('Any');
@@ -83,7 +84,7 @@ export default function GuideBookingPage() {
     });
     updateBooking({
       status: 'pending',
-      route: state.route ?? 'Hyderabad → Visakhapatnam',
+      route,
       selectedCab: state.selectedCab ?? selectedCab ?? undefined,
       selectedGuide: {
         id: currentGuide.id.toString(),
@@ -96,7 +97,7 @@ export default function GuideBookingPage() {
       selectedLanguage,
       tripDays
     });
-  }, [currentGuide, selectedLanguage, selectedGuide, setSelectedGuide, state.route, state.selectedCab, selectedCab, tripDays, updateBooking]);
+  }, [currentGuide, selectedLanguage, selectedGuide, setSelectedGuide, route, state.selectedCab, selectedCab, tripDays, updateBooking]);
 
   const guideTotal = useMemo(() => {
     const cabFare = Number(activeCab.fare ?? 0);
@@ -203,7 +204,7 @@ export default function GuideBookingPage() {
             <div className="mt-6 space-y-3">
               <div className="rounded-2xl border border-white/10 bg-white/10 p-3">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-400">Route</p>
-                <p className="mt-2 text-sm leading-6 text-slate-100">{state.route ?? 'Hyderabad → Visakhapatnam'}</p>
+                <p className="mt-2 text-sm leading-6 text-slate-100">{route}</p>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/10 p-3">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-400">Selected language</p>
