@@ -3,7 +3,6 @@ export interface CabOptionData {
   name: string;
   vehicleType: string;
   image: string;
-  driverPhoto: string;
   driverName: string;
   vehicleNumber: string;
   rating: string;
@@ -22,7 +21,6 @@ export const mockCabOptions: CabOptionData[] = [
     name: 'Mini',
     vehicleType: 'Hatchback',
     image: 'https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=900&q=80',
-    driverPhoto: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
     driverName: 'Ravi Kumar',
     vehicleNumber: 'TS 09 AB 1234',
     rating: '4.8',
@@ -39,7 +37,6 @@ export const mockCabOptions: CabOptionData[] = [
     name: 'Sedan',
     vehicleType: 'Executive Sedan',
     image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80',
-    driverPhoto: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80',
     driverName: 'Meera Rao',
     vehicleNumber: 'TS 05 CD 5678',
     rating: '4.9',
@@ -56,7 +53,6 @@ export const mockCabOptions: CabOptionData[] = [
     name: 'SUV',
     vehicleType: 'Premium SUV',
     image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80',
-    driverPhoto: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80',
     driverName: 'Arjun Sethi',
     vehicleNumber: 'TS 11 EF 9012',
     rating: '4.9',
@@ -73,7 +69,6 @@ export const mockCabOptions: CabOptionData[] = [
     name: 'Luxury',
     vehicleType: 'Luxury Sedan',
     image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80',
-    driverPhoto: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80',
     driverName: 'Nisha Verma',
     vehicleNumber: 'TS 01 GH 3456',
     rating: '5.0',

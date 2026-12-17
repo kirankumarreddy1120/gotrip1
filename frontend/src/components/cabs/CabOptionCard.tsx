@@ -35,7 +35,6 @@ export default function CabOptionCard({ cab, isSelected, onSelect, onBook, isBoo
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/90 px-3 py-2">
-              <img src={cab.driverPhoto} alt={cab.driverName} className="h-11 w-11 rounded-full object-cover" />
               <div>
                 <p className="text-sm font-semibold text-slate-900">{cab.driverName}</p>
                 <p className="text-xs text-slate-500">{cab.vehicleNumber}</p>
