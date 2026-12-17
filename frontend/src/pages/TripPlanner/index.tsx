@@ -13,7 +13,6 @@ interface Stop {
   name: string;
   state: string;
   description: string;
-  gallery: string[];
   distance: string;
   time: string;
   rating: string;
@@ -35,12 +34,6 @@ const stops: Stop[] = [
     name: 'Hyderabad',
     state: 'Telangana',
     description: 'Begin your journey from the city of pearls with food, heritage, and a strong gateway to the interior.',
-    gallery: [
-      'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1482938289607-e9573fc25ebb?auto=format&fit=crop&w=600&q=80'
-    ],
     distance: 'Start',
     time: '0.5 hrs',
     rating: '4.8',
@@ -60,12 +53,6 @@ const stops: Stop[] = [
     name: 'Srisailam',
     state: 'Andhra Pradesh',
     description: 'A spiritual hill town surrounded by river views, misty hills, and ancient temple heritage.',
-    gallery: [
-      'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80'
-    ],
     distance: '220 km',
     time: '4.5 hrs',
     rating: '4.7',
@@ -85,12 +72,6 @@ const stops: Stop[] = [
     name: 'Nagarjuna Sagar',
     state: 'Telangana',
     description: 'Enjoy one of India’s largest dams with panoramic reservoirs, heritage sites, and serene cruises.',
-    gallery: [
-      'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&fit=crop&w=600&q=80'
-    ],
     distance: '165 km',
     time: '3 hrs',
     rating: '4.6',
@@ -110,12 +91,6 @@ const stops: Stop[] = [
     name: 'Vijayawada',
     state: 'Andhra Pradesh',
     description: 'A lively riverside city known for food, temples, and a smooth stop before the coast.',
-    gallery: [
-      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80'
-    ],
     distance: '140 km',
     time: '2.5 hrs',
     rating: '4.5',
@@ -135,12 +110,6 @@ const stops: Stop[] = [
     name: 'Visakhapatnam',
     state: 'Andhra Pradesh',
     description: 'Conclude your road trip at the Bay of Bengal with beaches, cafés, and sea-facing viewpoints.',
-    gallery: [
-      'https://images.unsplash.com/photo-1468413253725-0d5181091126?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=600&q=80'
-    ],
     distance: '340 km',
     time: '6 hrs',
     rating: '4.9',
@@ -175,15 +144,14 @@ export default function TripPlannerPage() {
   const travelDate = tripDetails.travelDate || 'Flexible';
   const travellers = tripDetails.travellers?.toString() || '2';
 
-  const destinationList = (((destinationsData as { success?: boolean; data?: Array<{ _id?: string; name?: string; state?: string; description?: string; gallery?: string[] }> } | undefined)?.data ?? (destinationsData as unknown as Array<{ _id?: string; name?: string; state?: string; description?: string; gallery?: string[] }> | undefined) ?? [])) as Array<{ _id?: string; name?: string; state?: string; description?: string; gallery?: string[] }>;
-  const touristPlaces = (((placesData as { success?: boolean; data?: Array<{ _id?: string; name?: string; state?: string; description?: string; gallery?: string[] }> } | undefined)?.data ?? (placesData as unknown as Array<{ _id?: string; name?: string; state?: string; description?: string; gallery?: string[] }> | undefined) ?? [])) as Array<{ _id?: string; name?: string; state?: string; description?: string; gallery?: string[] }>;
+  const destinationList = (((destinationsData as { success?: boolean; data?: Array<{ _id?: string; name?: string; state?: string; description?: string }> } | undefined)?.data ?? (destinationsData as unknown as Array<{ _id?: string; name?: string; state?: string; description?: string }> | undefined) ?? [])) as Array<{ _id?: string; name?: string; state?: string; description?: string }>;
+  const touristPlaces = (((placesData as { success?: boolean; data?: Array<{ _id?: string; name?: string; state?: string; description?: string }> } | undefined)?.data ?? (placesData as unknown as Array<{ _id?: string; name?: string; state?: string; description?: string }> | undefined) ?? [])) as Array<{ _id?: string; name?: string; state?: string; description?: string }>;
   const apiStops = useMemo(() => {
     const fromDestinations = destinationList.slice(0, 5).map((item, index) => ({
       id: index + 1,
       name: item.name || 'Destination',
       state: item.state || 'India',
       description: item.description || 'Curated travel stop from your itinerary.',
-      gallery: item.gallery || [],
       distance: index === 0 ? 'Start' : `${(index + 1) * 85} km`,
       time: `${(index + 1) * 1.6} hrs`,
       rating: '4.7',
@@ -204,7 +172,6 @@ export default function TripPlannerPage() {
       name: item.name || 'Tourist place',
       state: item.state || 'India',
       description: item.description || 'Member experience from GoTrip.',
-      gallery: item.gallery || [],
       distance: `${(index + 2) * 70} km`,
       time: `${(index + 1) * 1.2} hrs`,
       rating: '4.8',
@@ -229,12 +196,6 @@ export default function TripPlannerPage() {
     name,
     state: source,
     description: `Explore ${name}, one of the featured tourist destinations in ${source}.`,
-    gallery: [
-      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80',
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80'
-    ],
     distance: index === 0 ? 'Start' : `${index * 85} km`,
     time: `${index * 1.5} hrs`,
     rating: '4.7',
@@ -337,7 +298,7 @@ export default function TripPlannerPage() {
                   <h2 className="mt-2 text-2xl font-semibold text-slate-900">{`${source} → ${itineraryStops.map((stop) => stop.name).join(' → ')} → ${destination}`}</h2>
                 </div>
                 <div className="rounded-full border border-cyan-100 bg-cyan-50 px-3 py-2 text-sm font-semibold text-cyan-700">
-                  Beautiful timeline cards
+                  Trip stop selections
                 </div>
               </div>
 
@@ -352,7 +313,6 @@ export default function TripPlannerPage() {
                       </div>
                       <div className="flex-1">
                         <TripStopCard
-                          gallery={stop.gallery}
                           name={stop.name}
                           state={stop.state}
                           description={stop.description}
@@ -363,7 +323,6 @@ export default function TripPlannerPage() {
                           season={stop.season}
                           hours={stop.hours}
                           stay={stop.stay}
-                          weather={stop.weather}
                           crowdLevel={stop.crowdLevel}
                           difficulty={stop.difficulty}
                           recommendedDuration={stop.recommendedDuration}
