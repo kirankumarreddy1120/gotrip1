@@ -216,8 +216,20 @@ export default function TravellerDashboardPage() {
                 Your curated itinerary is ready with premium stays, guided tours, and a smooth ride experience.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <button className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-900">Plan a trip</button>
-                <button className="rounded-full border border-white/40 px-4 py-2 text-sm font-semibold text-white">View bookings</button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/')}
+                  className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-900"
+                >
+                  Plan a trip
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveSection('Booking History')}
+                  className="rounded-full border border-white/40 px-4 py-2 text-sm font-semibold text-white"
+                >
+                  View bookings
+                </button>
               </div>
             </div>
             <div className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm">
