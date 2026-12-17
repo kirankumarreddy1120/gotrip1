@@ -36,7 +36,6 @@ export default function PaymentPage() {
   const [paymentMethod, setPaymentMethod] = useState('UPI');
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [checkoutError, setCheckoutError] = useState('');
-  const [upiId, setUpiId] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [cardName, setCardName] = useState('Aarohi Sharma');
   const [cardNumber, setCardNumber] = useState('4242 4242 4242 4242');
@@ -74,11 +73,6 @@ export default function PaymentPage() {
   };
 
   const handleConfirmPayment = async () => {
-    if (paymentMethod === 'UPI' && !/^[^\s@]+@[^\s@]+$/.test(upiId)) {
-      setCheckoutError('Enter a valid UPI ID, for example name@bank.');
-      return;
-    }
-
     if ((paymentMethod === 'Credit Card' || paymentMethod === 'Debit Card') &&
       (!cardName.trim() || cardNumber.replace(/\s/g, '').length < 12 || expiry.trim().length < 4 || cvv.length < 3)) {
       setCheckoutError('Enter complete cardholder, card, expiry, and CVV details.');
@@ -201,7 +195,13 @@ export default function PaymentPage() {
                 {paymentOptions.map((method) => (
                   <button
                     key={method}
-                    onClick={() => setPaymentMethod(method)}
+                    onClick={() => {
+                      setPaymentMethod(method);
+                      setCheckoutError('');
+                      if (method === 'UPI') {
+                        setIsCheckoutOpen(true);
+                      }
+                    }}
                     className={`rounded-2xl border px-4 py-3 text-sm font-semibold transition ${paymentMethod === method ? 'border-cyan-400 bg-cyan-50 text-cyan-800' : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-cyan-200 hover:bg-cyan-50'}`}
                   >
                     {method}
@@ -368,10 +368,15 @@ export default function PaymentPage() {
             </div>
 
             {paymentMethod === 'UPI' ? (
-              <label className="mt-6 block text-sm text-slate-700">
-                <span className="mb-2 block font-semibold">UPI ID</span>
-                <input value={upiId} onChange={(event) => setUpiId(event.target.value)} placeholder="name@bank" className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100" />
-              </label>
+              <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center">
+                <p className="text-sm font-semibold text-slate-800">Scan with any UPI app</p>
+                <img
+                  src="/trip-qr.png"
+                  alt="UPI payment QR code"
+                  className="mx-auto mt-4 h-56 w-56 rounded-xl border border-slate-200 bg-white p-2"
+                />
+                <p className="mt-3 text-xs text-slate-500">Amount: ₹{grandTotal.toLocaleString('en-IN')}</p>
+              </div>
             ) : (
               <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
                 Complete this {paymentMethod} payment using the secure details entered on the checkout page.

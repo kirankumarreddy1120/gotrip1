@@ -2,6 +2,7 @@ services:
   - type: web
     name: gotrip-api
     runtime: node
+    autoDeploy: true
     rootDir: backend
     buildCommand: npm ci
     startCommand: npm start
@@ -27,6 +28,7 @@ services:
   - type: web
     name: gotrip-frontend
     runtime: static
+    autoDeploy: true
     rootDir: frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
