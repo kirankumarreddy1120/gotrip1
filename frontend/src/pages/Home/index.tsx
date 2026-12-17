@@ -13,6 +13,7 @@ import ContactCard from '../../components/landing/ContactCard';
 import Footer from '../../components/landing/Footer';
 import { mockServices } from '../../services/mockData';
 import { useAuth } from '../../hooks/useAuth';
+import { stateTouristPlaces } from '../../data/locationData';
 
 const categories = [
   { label: 'All', icon: '✨', description: 'Everything' },
@@ -310,6 +311,28 @@ export default function HomePage() {
     setDragStartX(null);
   };
 
+  const handleStateExplore = (stateName: string) => {
+    const places = stateTouristPlaces[stateName] ?? [];
+    const bookingState = {
+      source: stateName,
+      destination: places[0] ?? stateName,
+      travelDate: 'Flexible',
+      travellers: '2'
+    };
+
+    if (isAuthenticated) {
+      navigate('/trip-planner', { state: bookingState });
+      return;
+    }
+
+    navigate('/login', {
+      state: {
+        redirectTo: '/trip-planner',
+        bookingState
+      }
+    });
+  };
+
   const handlePackageBooking = (pkg: (typeof featuredPackages)[number]) => {
     const bookingState = {
       packageName: pkg.name,
@@ -475,7 +498,12 @@ export default function HomePage() {
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {stateHighlights.map((state) => (
-              <button key={state.name} className="group relative overflow-hidden rounded-[1.9rem] border border-slate-200/80 bg-white text-left shadow-[0_16px_45px_-18px_rgba(15,23,42,0.24)] transition duration-300 hover:-translate-y-2 hover:shadow-[0_24px_60px_-20px_rgba(15,23,42,0.3)] dark:border-slate-700 dark:bg-slate-900">
+              <button
+                key={state.name}
+                type="button"
+                onClick={() => handleStateExplore(state.name)}
+                className="group relative overflow-hidden rounded-[1.9rem] border border-slate-200/80 bg-white text-left shadow-[0_16px_45px_-18px_rgba(15,23,42,0.24)] transition duration-300 hover:-translate-y-2 hover:shadow-[0_24px_60px_-20px_rgba(15,23,42,0.3)] dark:border-slate-700 dark:bg-slate-900"
+              >
                 <div className="relative h-48 overflow-hidden">
                   <img src={state.image} alt={state.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
