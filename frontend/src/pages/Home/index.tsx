@@ -13,6 +13,7 @@ import ContactCard from '../../components/landing/ContactCard';
 import Footer from '../../components/landing/Footer';
 import { mockServices } from '../../services/mockData';
 import { useAuth } from '../../hooks/useAuth';
+import { useApp } from '../../hooks/useApp';
 
 const categories = [
   { label: 'All', icon: '✨', description: 'Everything' },
@@ -70,6 +71,11 @@ const trendingDestinations = mockServices.getDestinations().slice(0, 8).map((ite
   state: item.state,
   rating: item.rating.toFixed(1),
   price: `₹${item.priceRange.min.toLocaleString('en-IN')}`,
+  maxPrice: item.priceRange.max,
+  description: item.description,
+  days: item.averageStayDays,
+  highlights: item.highlights,
+  activities: item.activities,
   season: item.bestTimeToVisit,
   image: item.image
 }));
@@ -263,6 +269,7 @@ const faqs = [
 export default function HomePage() {
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
+  const { setSelectedDestination, setSelectedPackage } = useApp();
   const [activeCategory, setActiveCategory] = useState('All');
   const [activePackage, setActivePackage] = useState(0);
   const [activeReview, setActiveReview] = useState(0);
@@ -271,6 +278,7 @@ export default function HomePage() {
   const [dragStartX, setDragStartX] = useState<number | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [activeGalleryCategory, setActiveGalleryCategory] = useState('All');
+  const [quickViewTrip, setQuickViewTrip] = useState<(typeof trendingDestinations)[number] | null>(null);
 
   const visibleCategories = categories.filter((category) =>
     category.label.toLowerCase().includes(searchCategory.toLowerCase()) || category.description.toLowerCase().includes(searchCategory.toLowerCase())
@@ -326,6 +334,41 @@ export default function HomePage() {
       packagePrice: pkg.price,
       destinations: pkg.cities,
     };
+
+    if (isAuthenticated) {
+      navigate('/trip-planner', { state: bookingState });
+      return;
+    }
+
+    navigate('/login', {
+      state: {
+        redirectTo: '/trip-planner',
+        bookingState
+      }
+    });
+  };
+
+  const handleTrendingExplore = (destination: (typeof trendingDestinations)[number]) => {
+    const bookingState = {
+      source: 'Hyderabad',
+      destination: destination.name,
+      travelDate: 'Flexible',
+      travellers: '2',
+      duration: `${destination.days} Days / ${Math.max(1, destination.days - 1)} Nights`,
+      packageName: `${destination.name} Trending Trip`
+    };
+
+    setSelectedDestination({
+      id: destination.name.toLowerCase().replace(/\s+/g, '-'),
+      name: destination.name,
+      state: destination.state,
+      image: destination.image
+    });
+    setSelectedPackage({
+      id: `trending-${destination.name.toLowerCase().replace(/\s+/g, '-')}`,
+      name: `${destination.name} Trending Trip`,
+      duration: bookingState.duration
+    });
 
     if (isAuthenticated) {
       navigate('/trip-planner', { state: bookingState });
@@ -516,10 +559,18 @@ export default function HomePage() {
                   </div>
 
                   <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-                    <button className="flex-1 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-cyan-400 hover:text-cyan-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-cyan-500 dark:hover:text-cyan-400">
+                    <button
+                      type="button"
+                      onClick={() => setQuickViewTrip(destination)}
+                      className="flex-1 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-cyan-400 hover:text-cyan-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-cyan-500 dark:hover:text-cyan-400"
+                    >
                       Quick View
                     </button>
-                    <button className="flex-1 rounded-full bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-cyan-700">
+                    <button
+                      type="button"
+                      onClick={() => handleTrendingExplore(destination)}
+                      className="flex-1 rounded-full bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-cyan-700"
+                    >
                       Explore
                     </button>
                   </div>
@@ -528,6 +579,91 @@ export default function HomePage() {
             ))}
           </div>
         </section>
+
+        {quickViewTrip && (
+          <div
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+            onClick={() => setQuickViewTrip(null)}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${quickViewTrip.name} trip details`}
+              className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[2rem] border border-white/20 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="relative h-56 overflow-hidden rounded-t-[2rem]">
+                <img src={quickViewTrip.image} alt={quickViewTrip.name} className="h-full w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+                <button
+                  type="button"
+                  onClick={() => setQuickViewTrip(null)}
+                  className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-2 text-sm font-semibold text-slate-800 shadow-lg transition hover:bg-white"
+                >
+                  Close
+                </button>
+                <div className="absolute bottom-5 left-5 right-5 text-white">
+                  <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cyan-200">{quickViewTrip.state}</p>
+                  <h2 className="mt-1 text-2xl font-semibold">{quickViewTrip.name}</h2>
+                </div>
+              </div>
+
+              <div className="p-5 sm:p-7">
+                <p className="text-sm leading-7 text-slate-600 dark:text-slate-300">{quickViewTrip.description}</p>
+
+                <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {[
+                    { label: 'Duration', value: `${quickViewTrip.days} days` },
+                    { label: 'Stay', value: `${Math.max(1, quickViewTrip.days - 1)} nights` },
+                    { label: 'Estimated cab', value: `₹${(3500 + quickViewTrip.days * 900).toLocaleString('en-IN')}` },
+                    { label: 'Trip budget', value: quickViewTrip.price }
+                  ].map((detail) => (
+                    <div key={detail.label} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">{detail.label}</p>
+                      <p className="mt-1.5 font-semibold text-slate-900 dark:text-slate-100">{detail.value}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-cyan-100 bg-cyan-50/70 p-4 dark:border-cyan-900/50 dark:bg-cyan-950/20">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-400">Highlights</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {quickViewTrip.highlights.map((highlight) => (
+                        <span key={highlight} className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-sm dark:bg-slate-800 dark:text-slate-200">{highlight}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Trip details</p>
+                    <div className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                      <div className="flex justify-between gap-3"><span>Best season</span><strong className="text-right text-slate-900 dark:text-slate-100">{quickViewTrip.season}</strong></div>
+                      <div className="flex justify-between gap-3"><span>Rating</span><strong className="text-slate-900 dark:text-slate-100">★ {quickViewTrip.rating}</strong></div>
+                      <div className="flex justify-between gap-3"><span>Package range</span><strong className="text-right text-slate-900 dark:text-slate-100">{quickViewTrip.price} - ₹{quickViewTrip.maxPrice.toLocaleString('en-IN')}</strong></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Popular activities</p>
+                  <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">{quickViewTrip.activities.join(' • ')}</p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const trip = quickViewTrip;
+                    setQuickViewTrip(null);
+                    handleTrendingExplore(trip);
+                  }}
+                  className="mt-6 w-full rounded-full bg-cyan-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-cyan-700"
+                >
+                  Explore this trip
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         <section id="states" className="mx-auto max-w-7xl px-3 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
           <SectionHeading eyebrow="Explore states" title="Explore India by State" description="Discover the diversity of India through beautifully curated state experiences, from coastlines to mountains and heritage cities." />
