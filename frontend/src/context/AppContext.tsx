@@ -50,6 +50,8 @@ export interface AppBookingState {
   status: 'draft' | 'pending' | 'confirmed' | 'cancelled';
   route?: string;
   travelDate?: string;
+  travelStartDate?: string;
+  travelEndDate?: string;
   travellers?: string | number;
   selectedPlaces?: string[];
   totalDistance?: string;

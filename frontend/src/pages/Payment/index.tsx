@@ -9,6 +9,8 @@ interface PaymentSummaryState {
   selectedPlaces?: string[];
   route?: string;
   travelDate?: string;
+  travelStartDate?: string;
+  travelEndDate?: string;
   travellers?: string | number;
   selectedCab?: {
     name?: string;
@@ -85,8 +87,8 @@ export default function PaymentPage() {
       const bookingPayload = {
         source,
         destination,
-        travelStartDate: new Date().toISOString(),
-        travelEndDate: new Date(Date.now() + travelDays * 24 * 60 * 60 * 1000).toISOString(),
+        travelStartDate: state.travelStartDate ?? booking.travelStartDate ?? new Date().toISOString(),
+        travelEndDate: state.travelEndDate ?? booking.travelEndDate ?? new Date(Date.now() + travelDays * 24 * 60 * 60 * 1000).toISOString(),
         totalDays: travelDays,
         cabType: booking.selectedCab?.name ?? state.selectedCab?.name ?? selectedCab?.name ?? 'Sedan',
         guideLanguage: state.selectedLanguage ?? booking.selectedLanguage ?? 'English',

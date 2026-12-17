@@ -17,7 +17,8 @@ export default function Hero() {
   const [scrollY, setScrollY] = useState(0);
   const [source, setSource] = useState('Telangana');
   const [destination, setDestination] = useState('Hyderabad');
-  const [date, setDate] = useState('');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
   const [travellers, setTravellers] = useState(2);
   const [focusedField, setFocusedField] = useState<'source' | 'destination' | null>(null);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -34,19 +35,31 @@ export default function Hero() {
   }, []);
 
   const handleSearch = () => {
+    if (startDate && endDate && endDate < startDate) {
+      return;
+    }
+
+    const start = startDate ? new Date(`${startDate}T00:00:00`) : null;
+    const end = endDate ? new Date(`${endDate}T00:00:00`) : null;
+    const calculatedDays = start && end
+      ? Math.max(1, Math.round((end.getTime() - start.getTime()) / 86400000) + 1)
+      : 1;
+    const travelDate = start && end
+      ? `${start.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} - ${end.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`
+      : start
+        ? start.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+        : 'Flexible';
+
     setIsSearching(true);
     window.setTimeout(() => {
       navigate('/trip-planner', {
         state: {
           source,
           destination,
-          travelDate: date
-            ? new Date(date).toLocaleDateString('en-IN', {
-                day: 'numeric',
-                month: 'short',
-                year: 'numeric'
-              })
-            : 'Flexible',
+          travelDate,
+          travelStartDate: startDate,
+          travelEndDate: endDate,
+          totalTravelDays: calculatedDays,
           travellers: travellers.toString()
         }
       });
@@ -275,17 +288,47 @@ export default function Hero() {
                   </motion.button>
                 </div>
 
-                <div>
-                  <label htmlFor="travel-date" className="mb-2 block text-sm text-slate-300">Travel Date</label>
-                  <div className="rounded-2xl border border-white/15 bg-white/10 px-3 py-2.5 transition-all hover:border-cyan-400/50 sm:px-4 sm:py-3">
-                    <div className="flex items-center gap-2">
-                      <svg className="h-4 w-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <rect x="3" y="4" width="18" height="17" rx="3" />
-                        <path strokeLinecap="round" d="M16 2v4M8 2v4M3 10h18" />
-                      </svg>
-                      <input id="travel-date" name="travel-date" type="date" value={date} onChange={(event) => setDate(event.target.value)} className="w-full bg-transparent text-sm text-white outline-none [&::-webkit-calendar-picker-indicator]:opacity-80" />
+                <div className="sm:col-span-2">
+                  <div className="mb-2 flex items-center justify-between gap-3">
+                    <label className="block text-sm text-slate-300">Travel Dates</label>
+                    {startDate && endDate && endDate >= startDate && (
+                      <span className="rounded-full bg-cyan-400/15 px-3 py-1 text-xs font-semibold text-cyan-200">
+                        {Math.max(1, Math.round((new Date(`${endDate}T00:00:00`).getTime() - new Date(`${startDate}T00:00:00`).getTime()) / 86400000) + 1)} days
+                      </span>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="rounded-2xl border border-white/15 bg-white/10 px-3 py-2.5 transition-all hover:border-cyan-400/50">
+                      <label htmlFor="travel-start-date" className="mb-1 block text-[10px] uppercase tracking-[0.18em] text-slate-400">From</label>
+                      <input
+                        id="travel-start-date"
+                        name="travel-start-date"
+                        type="date"
+                        value={startDate}
+                        min={new Date().toISOString().slice(0, 10)}
+                        onChange={(event) => {
+                          setStartDate(event.target.value);
+                          if (endDate && event.target.value > endDate) setEndDate(event.target.value);
+                        }}
+                        className="w-full bg-transparent text-sm text-white outline-none [&::-webkit-calendar-picker-indicator]:opacity-80"
+                      />
+                    </div>
+                    <div className="rounded-2xl border border-white/15 bg-white/10 px-3 py-2.5 transition-all hover:border-cyan-400/50">
+                      <label htmlFor="travel-end-date" className="mb-1 block text-[10px] uppercase tracking-[0.18em] text-slate-400">To</label>
+                      <input
+                        id="travel-end-date"
+                        name="travel-end-date"
+                        type="date"
+                        value={endDate}
+                        min={startDate || new Date().toISOString().slice(0, 10)}
+                        onChange={(event) => setEndDate(event.target.value)}
+                        className="w-full bg-transparent text-sm text-white outline-none [&::-webkit-calendar-picker-indicator]:opacity-80"
+                      />
                     </div>
                   </div>
+                  {startDate && endDate && endDate < startDate && (
+                    <p className="mt-2 text-xs font-medium text-rose-300">End date must be on or after the start date.</p>
+                  )}
                 </div>
 
                 <div>

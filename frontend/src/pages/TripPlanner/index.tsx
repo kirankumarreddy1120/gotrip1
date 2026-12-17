@@ -130,6 +130,9 @@ interface TripPlannerLocationState {
   source?: string;
   destination?: string;
   travelDate?: string;
+  travelStartDate?: string;
+  travelEndDate?: string;
+  totalTravelDays?: number;
   travellers?: string | number;
 }
 
@@ -142,6 +145,9 @@ export default function TripPlannerPage() {
   const source = tripDetails.source?.trim() || 'Hyderabad';
   const destination = tripDetails.destination?.trim() || 'Visakhapatnam';
   const travelDate = tripDetails.travelDate || 'Flexible';
+  const travelStartDate = tripDetails.travelStartDate;
+  const travelEndDate = tripDetails.travelEndDate;
+  const requestedTravelDays = Number(tripDetails.totalTravelDays);
   const travellers = tripDetails.travellers?.toString() || '2';
 
   const destinationList = (((destinationsData as { success?: boolean; data?: Array<{ _id?: string; name?: string; state?: string; description?: string }> } | undefined)?.data ?? (destinationsData as unknown as Array<{ _id?: string; name?: string; state?: string; description?: string }> | undefined) ?? [])) as Array<{ _id?: string; name?: string; state?: string; description?: string }>;
@@ -234,9 +240,12 @@ export default function TripPlannerPage() {
   }, [selectedStops]);
 
   const totalDays = useMemo(() => {
+    if (Number.isFinite(requestedTravelDays) && requestedTravelDays > 0) {
+      return `${requestedTravelDays} day${requestedTravelDays > 1 ? 's' : ''}`;
+    }
     const count = selectedStops.length > 0 ? Math.max(2, Math.ceil(selectedStops.length / 2)) : 1;
     return `${count} day${count > 1 ? 's' : ''}`;
-  }, [selectedStops]);
+  }, [requestedTravelDays, selectedStops]);
 
   const budget = useMemo(() => {
     const feeTotal = selectedStops.reduce((sum, stop) => sum + Number(stop.fee.replace(/[^\d.]/g, '') || '0'), 0);
@@ -264,6 +273,11 @@ export default function TripPlannerPage() {
     updateBooking({
       route: `${source} → ${destination}`,
       travelDate,
+      travelStartDate,
+      travelEndDate,
+      tripDays: Number.isFinite(requestedTravelDays) && requestedTravelDays > 0
+        ? requestedTravelDays
+        : Number(totalDays.match(/\d+/)?.[0] || 1),
       travellers,
       selectedPlaces,
       totalDistance,
@@ -273,7 +287,7 @@ export default function TripPlannerPage() {
       hotelNights,
       status: 'draft'
     });
-  }, [budget, destination, fuel, hotelNights, source, selectedStops, totalDays, totalDistance, travellers, travelDate, setSelectedDestination, setSelectedPackage, updateBooking]);
+  }, [budget, destination, fuel, hotelNights, source, selectedStops, totalDays, totalDistance, travellers, travelDate, travelStartDate, travelEndDate, requestedTravelDays, setSelectedDestination, setSelectedPackage, updateBooking]);
 
   useEffect(() => {
     if (routeData?.summary) {
