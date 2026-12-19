@@ -12,6 +12,7 @@ type SectionKey = 'Dashboard Overview' | 'Tour Requests' | 'Upcoming Tours' | 'C
 interface TourRequest {
   id: string | number;
   travellerName: string;
+  travellerPhone: string;
   language: string;
   destination: string;
   tourDays: string;
@@ -72,6 +73,7 @@ function normalizeTourRequest(request: Record<string, unknown>): TourRequest {
   return {
     id: (request.id as string | number | undefined) || (request._id as string | number | undefined) || '',
     travellerName: (request.travellerName as string | undefined) || 'Traveller',
+    travellerPhone: (request.travellerPhone as string | undefined) || '',
     language: languages,
     destination: (request.destination as string | undefined) || 'N/A',
     tourDays: (request.tripDuration as string | undefined) || 'N/A',
@@ -220,6 +222,7 @@ export default function GuideDashboardPage() {
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-500">Traveller</p>
                         <p className="mt-2 text-sm font-semibold text-slate-900">{request.travellerName}</p>
+                        {request.travellerPhone ? <p className="mt-1 text-sm text-slate-600">{request.travellerPhone}</p> : null}
                       </div>
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-500">Language</p>

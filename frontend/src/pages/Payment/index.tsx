@@ -87,6 +87,8 @@ export default function PaymentPage() {
       const bookingPayload = {
         source,
         destination,
+        driverName: booking.selectedCab?.driverName ?? state.selectedCab?.driverName ?? selectedCab?.driverName,
+        guideName: booking.selectedGuide?.name ?? state.selectedGuide?.name ?? selectedGuide?.name,
         travelStartDate: state.travelStartDate ?? booking.travelStartDate ?? new Date().toISOString(),
         travelEndDate: state.travelEndDate ?? booking.travelEndDate ?? new Date(Date.now() + travelDays * 24 * 60 * 60 * 1000).toISOString(),
         totalDays: travelDays,

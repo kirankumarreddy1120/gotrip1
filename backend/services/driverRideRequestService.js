@@ -1,4 +1,4 @@
-const { Booking, Traveller, Destination } = require('../models');
+const { Booking } = require('../models');
 
 async function getDriverRideRequests(userId, query = {}) {
   const page = query.pagination?.page || 1;
@@ -8,7 +8,7 @@ async function getDriverRideRequests(userId, query = {}) {
   const { status, search } = query.filter || {};
 
   const filters = {
-    cab: userId,
+    driver: userId,
     status: 'pending'
   };
 
@@ -17,8 +17,7 @@ async function getDriverRideRequests(userId, query = {}) {
   }
 
   const bookingQuery = Booking.find(filters)
-    .populate({ path: 'traveller', select: 'name' })
-    .populate({ path: 'selectedDestinations', select: 'name' });
+    .populate({ path: 'traveller', select: 'name email phone' });
 
   if (search) {
     const searchRegex = new RegExp(search, 'i');
@@ -37,12 +36,14 @@ async function getDriverRideRequests(userId, query = {}) {
   const rideRequests = bookings.map((booking) => ({
     id: booking._id,
     travellerName: booking.traveller?.name || 'Unknown Traveller',
-    source: booking.selectedDestinations?.[0]?.name || 'N/A',
-    destination: booking.selectedDestinations?.[1]?.name || booking.selectedDestinations?.[0]?.name || 'N/A',
-    travelDate: booking.travelDate,
-    estimatedDistance: booking.selectedDestinations?.length ? `${booking.selectedDestinations.length * 12} km` : 'N/A',
-    estimatedDuration: booking.days ? `${booking.days} day(s)` : 'N/A',
-    tripCost: booking.totalCost,
+    travellerEmail: booking.traveller?.email || '',
+    travellerPhone: booking.traveller?.phone || '',
+    source: booking.source || 'N/A',
+    destination: booking.destination || 'N/A',
+    travelDate: booking.travelStartDate ? new Date(booking.travelStartDate).toISOString().split('T')[0] : 'N/A',
+    estimatedDistance: booking.totalDistance ? `${booking.totalDistance} km` : 'N/A',
+    estimatedDuration: booking.totalDays ? `${booking.totalDays} day(s)` : 'N/A',
+    tripCost: booking.grandTotal || booking.cabCharges || 0,
     bookingStatus: booking.status
   }));
 

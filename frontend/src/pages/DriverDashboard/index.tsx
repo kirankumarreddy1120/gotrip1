@@ -11,6 +11,7 @@ type SectionKey = 'Dashboard Overview' | 'Ride Requests' | 'Active Trips' | 'Com
 interface RideRequest {
   id: string | number;
   travellerName: string;
+  travellerPhone: string;
   pickup: string;
   destination: string;
   travelDate: string;
@@ -33,7 +34,6 @@ interface DriverProfilePayload {
   name?: string;
   email?: string;
   phone?: string;
-  currentLocation?: string;
   vehicleModel?: string;
   vehicleType?: string;
   vehicleNumber?: string;
@@ -64,9 +64,9 @@ interface DriverEarningsPayload {
 }
 
 const liveMapStops = [
-  { label: 'Pickup', location: 'Hyderabad', position: 'left-[18%] top-[24%]' },
-  { label: 'En route', location: 'Vijayawada', position: 'left-[48%] top-[54%]' },
-  { label: 'Destination', location: 'Srisailam', position: 'right-[14%] bottom-[18%]' }
+  { label: 'Pickup', position: 'left-[18%] top-[24%]' },
+  { label: 'En route', position: 'left-[48%] top-[54%]' },
+  { label: 'Destination', position: 'right-[14%] bottom-[18%]' }
 ];
 
 function formatCurrency(value?: number | string | null) {
@@ -78,6 +78,7 @@ function normalizeRideRequest(request: Record<string, unknown>): RideRequest {
   return {
     id: (request.id as string | number | undefined) || (request._id as string | number | undefined) || (request.bookingId as string | number | undefined) || '',
     travellerName: (request.travellerName as string | undefined) || ((request.traveller as { name?: string } | undefined)?.name) || 'Traveller',
+    travellerPhone: (request.travellerPhone as string | undefined) || ((request.traveller as { phone?: string } | undefined)?.phone) || '',
     pickup: (request.pickup as string | undefined) || (request.source as string | undefined) || 'N/A',
     destination: (request.destination as string | undefined) || 'N/A',
     travelDate: (request.travelDate as string | undefined) || (request.travelDates as string | undefined) || 'TBD',
@@ -253,7 +254,6 @@ export default function DriverDashboardPage() {
                         <div className="mt-2 rounded-full bg-slate-900/90 px-3 py-1 text-[11px] font-semibold text-cyan-100 shadow-lg">
                           {stop.label}
                         </div>
-                        <p className="mt-1 text-[11px] text-slate-300">{stop.location}</p>
                       </div>
                     </div>
                   ))}
@@ -304,6 +304,7 @@ export default function DriverDashboardPage() {
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-500">Traveller name</p>
                         <p className="mt-2 text-sm font-semibold text-slate-900">{request.travellerName}</p>
+                        {request.travellerPhone ? <p className="mt-1 text-sm text-slate-600">{request.travellerPhone}</p> : null}
                       </div>
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-500">Pickup</p>
@@ -533,7 +534,6 @@ export default function DriverDashboardPage() {
               fullName: profile?.name || user?.fullName || 'Raghav Menon',
               email: profile?.email || user?.email || 'raghav.menon@example.com',
               phone: profile?.phone || '+91 99887 66554',
-              location: profile?.currentLocation || 'Kochi, Kerala',
               roleDetail: `${profile?.vehicleModel || 'Toyota Etios'} • ${profile?.vehicleNumber || profile?.licenseNumber || 'TS 04 AB 1234'}`
             }}
             accountInfo={[

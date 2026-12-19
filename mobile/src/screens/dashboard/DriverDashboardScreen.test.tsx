@@ -57,5 +57,7 @@ describe('DriverDashboardScreen', () => {
     expect(screen?.getByText('Driver mode')).toBeTruthy();
     expect(screen?.getByText('Availability')).toBeTruthy();
     expect(screen?.getByText('Ride requests')).toBeTruthy();
+    expect(screen?.queryByText(/current location/i)).toBeNull();
+    expect(screen?.queryByText(/location tracking/i)).toBeNull();
   });
 });

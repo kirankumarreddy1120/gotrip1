@@ -1,7 +1,7 @@
 const { Booking } = require('../models');
 
 async function acceptRideRequest(userId, bookingId) {
-  const booking = await Booking.findOne({ _id: bookingId, cab: userId });
+  const booking = await Booking.findOne({ _id: bookingId, driver: userId });
 
   if (!booking) {
     const error = new Error('Booking not found');
@@ -23,7 +23,7 @@ async function acceptRideRequest(userId, bookingId) {
 }
 
 async function rejectRideRequest(userId, bookingId) {
-  const booking = await Booking.findOne({ _id: bookingId, cab: userId });
+  const booking = await Booking.findOne({ _id: bookingId, driver: userId });
 
   if (!booking) {
     const error = new Error('Booking not found');

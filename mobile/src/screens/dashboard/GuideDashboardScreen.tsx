@@ -8,6 +8,7 @@ import { guideService } from '../../services/guideService';
 interface TourRequestItem {
   id?: string;
   travellerName?: string;
+  travellerPhone?: string;
   destination?: string;
   travelDates?: string;
   tripDuration?: string;
@@ -178,6 +179,7 @@ export function GuideDashboardScreen() {
             <View key={request.id} style={styles.requestItem}> 
               <View style={styles.requestInfo}> 
                 <Text style={styles.requestTitle}>{request.travellerName || 'Traveller'}</Text>
+                {request.travellerPhone ? <Text style={styles.meta}>{request.travellerPhone}</Text> : null}
                 <Text style={styles.requestSubtitle}>{request.destination || 'Destination pending'}</Text>
                 <Text style={styles.meta}>{request.travelDates || 'Dates pending'} • {request.tripDuration || 'Duration pending'}</Text>
                 {request.selectedTouristPlaces?.length ? (

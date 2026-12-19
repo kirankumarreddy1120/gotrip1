@@ -2,7 +2,7 @@ const { buildBookingSummary } = require('../utils/bookingUtils');
 
 function validateBookingPayload(payload = {}) {
   const errors = [];
-  const allowedFields = ['traveller', 'source', 'destination', 'travelStartDate', 'travelEndDate', 'totalDays', 'cabType', 'driver', 'guide', 'selectedTouristPlaces', 'guideLanguage', 'totalDistance', 'estimatedTime', 'cabCharges', 'guideCharges', 'tourCharges', 'entryFees', 'gst', 'discount'];
+  const allowedFields = ['traveller', 'source', 'destination', 'travelStartDate', 'travelEndDate', 'totalDays', 'cabType', 'driver', 'driverName', 'guide', 'guideName', 'selectedTouristPlaces', 'guideLanguage', 'totalDistance', 'estimatedTime', 'cabCharges', 'guideCharges', 'tourCharges', 'entryFees', 'gst', 'discount'];
 
   if (payload && typeof payload === 'object') {
     Object.keys(payload).forEach((key) => {

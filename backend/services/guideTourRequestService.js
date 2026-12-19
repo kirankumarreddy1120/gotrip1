@@ -16,8 +16,7 @@ async function getGuideTourRequests(userId, query = {}) {
   }
 
   const bookingQuery = Booking.find(filters)
-    .populate({ path: 'traveller', select: 'name' })
-    .populate({ path: 'selectedDestinations', select: 'name' })
+    .populate({ path: 'traveller', select: 'name email phone' })
     .populate({ path: 'selectedTouristPlaces', select: 'name' });
 
   if (search) {
@@ -37,11 +36,14 @@ async function getGuideTourRequests(userId, query = {}) {
   const requests = bookings.map((booking) => ({
     id: booking._id,
     travellerName: booking.traveller?.name || 'Unknown Traveller',
-    destination: booking.selectedDestinations?.[0]?.name || 'N/A',
+    travellerEmail: booking.traveller?.email || '',
+    travellerPhone: booking.traveller?.phone || '',
+    source: booking.source || 'N/A',
+    destination: booking.destination || 'N/A',
     selectedTouristPlaces: booking.selectedTouristPlaces?.map((place) => place.name).filter(Boolean) || [],
-    travelDates: booking.travelDate ? new Date(booking.travelDate).toISOString().split('T')[0] : 'N/A',
-    tripDuration: booking.days ? `${booking.days} day(s)` : 'N/A',
-    languagesRequired: booking.languagesRequired || [],
+    travelDates: booking.travelStartDate ? new Date(booking.travelStartDate).toISOString().split('T')[0] : 'N/A',
+    tripDuration: booking.totalDays ? `${booking.totalDays} day(s)` : 'N/A',
+    languagesRequired: booking.guideLanguage ? [booking.guideLanguage] : [],
     bookingStatus: booking.status
   }));
 

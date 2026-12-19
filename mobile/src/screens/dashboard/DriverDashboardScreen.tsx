@@ -3,12 +3,12 @@ import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { ActivityIndicator, Button, Card, Chip, Switch, Text, useTheme } from 'react-native-paper';
 import { EmptyState, ErrorState, SearchBar } from '../../components';
 import { useAuth } from '../../hooks/useAuth';
-import { connectRealtime, disconnectRealtime } from '../../services/realtime';
 import { driverService } from '../../services/driverService';
 
 interface RideRequestItem {
   id?: string;
   travellerName?: string;
+  travellerPhone?: string;
   source?: string;
   destination?: string;
   travelDate?: string;
@@ -81,18 +81,6 @@ export function DriverDashboardScreen() {
 
   useEffect(() => {
     void loadData();
-
-    const socket = connectRealtime();
-    socket.on('trip-location-update', (payload) => {
-      if (payload?.tripId) {
-        setTripHistory((current) => current.length ? current : current);
-      }
-    });
-
-    return () => {
-      socket.off('trip-location-update');
-      disconnectRealtime();
-    };
   }, []);
 
   const filteredRequests = useMemo(() => {
@@ -203,6 +191,7 @@ export function DriverDashboardScreen() {
             <View key={request.id} style={styles.requestItem}> 
               <View style={styles.requestInfo}> 
                 <Text style={styles.requestTitle}>{request.travellerName || 'Traveller'}</Text>
+                {request.travellerPhone ? <Text style={styles.meta}>{request.travellerPhone}</Text> : null}
                 <Text style={styles.requestSubtitle}>{request.source || 'Pickup'} → {request.destination || 'Destination'}</Text>
                 <Text style={styles.meta}>{request.travelDate || 'Today'} • {request.estimatedDistance || 'N/A'} • {request.estimatedDuration || 'N/A'}</Text>
                 <Text style={styles.meta}>₹{request.tripCost ?? 0}</Text>
@@ -220,7 +209,6 @@ export function DriverDashboardScreen() {
         <Card.Content>
           <Text style={styles.sectionTitle}>Current trip</Text>
           <Text style={styles.requestTitle}>{tripHistory[0]?.route || 'Hyderabad → Srisailam'}</Text>
-          <Text style={styles.meta}>Realtime location tracking is connected to the backend socket stream.</Text>
         </Card.Content>
       </Card>
 
@@ -261,7 +249,7 @@ export function DriverDashboardScreen() {
           <Text style={styles.sectionTitle}>Profile</Text>
           <Text style={styles.requestTitle}>{profile?.name as string | undefined || user?.name || 'Driver profile'}</Text>
           <Text style={styles.meta}>{profile?.email as string | undefined || user?.email || 'Profile synced from the backend'}</Text>
-          <Text style={styles.meta}>{profile?.vehicleModel as string | undefined || 'Vehicle details available'} • {profile?.currentLocation as string | undefined || 'Current location synced'}</Text>
+          <Text style={styles.meta}>{profile?.vehicleModel as string | undefined || 'Vehicle details available'}</Text>
         </Card.Content>
       </Card>
     </ScrollView>

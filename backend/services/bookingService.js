@@ -80,10 +80,24 @@ async function createBooking(payload) {
     throw error;
   }
 
-  const [traveller, driver, guide] = await Promise.all([
+  const findAccountByName = async (Model, name) => {
+    if (!name || typeof name !== 'string') return null;
+    const escapedName = name.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return Model.findOne({ name: new RegExp(`^${escapedName}$`, 'i') });
+  };
+
+  const [traveller, resolvedDriver, resolvedGuide] = await Promise.all([
     Traveller.findById(payload.traveller),
-    payload.driver ? Driver.findById(payload.driver) : Promise.resolve(null),
-    payload.guide ? Guide.findById(payload.guide) : Promise.resolve(null)
+    payload.driver
+      ? Driver.findById(payload.driver)
+      : payload.driverName
+        ? findAccountByName(Driver, payload.driverName)
+        : Promise.resolve(null),
+    payload.guide
+      ? Guide.findById(payload.guide)
+      : payload.guideName
+        ? findAccountByName(Guide, payload.guideName)
+        : Promise.resolve(null)
   ]);
 
   if (!traveller) {
@@ -92,13 +106,13 @@ async function createBooking(payload) {
     throw error;
   }
 
-  if (payload.driver && !driver) {
+  if (payload.driver && !resolvedDriver) {
     const error = new Error('Driver not found');
     error.statusCode = 404;
     throw error;
   }
 
-  if (payload.guide && !guide) {
+  if (payload.guide && !resolvedGuide) {
     const error = new Error('Guide not found');
     error.statusCode = 404;
     throw error;
@@ -109,8 +123,8 @@ async function createBooking(payload) {
     ...validation.data,
     bookingId: generateBookingId(),
     traveller: payload.traveller,
-    driver: payload.driver || null,
-    guide: payload.guide || null,
+    driver: resolvedDriver?._id || null,
+    guide: resolvedGuide?._id || null,
     source: payload.source,
     destination: payload.destination,
     selectedTouristPlaces: payload.selectedTouristPlaces || [],

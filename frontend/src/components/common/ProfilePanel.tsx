@@ -9,7 +9,7 @@ interface ProfilePanelProps {
     fullName: string;
     email: string;
     phone: string;
-    location: string;
+    location?: string;
     roleDetail: string;
   };
   accountInfo: Array<{ label: string; value: string }>;
@@ -145,15 +145,17 @@ export default function ProfilePanel({
                   className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3 outline-none transition focus:border-cyan-400 disabled:cursor-not-allowed disabled:opacity-70"
                 />
               </label>
-              <label className="block text-sm text-slate-700">
-                <span className="mb-2 block font-medium">Location</span>
-                <input
-                  value={formData.location}
-                  onChange={(event) => setFormData((current) => ({ ...current, location: event.target.value }))}
-                  disabled={!isEditing}
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3 outline-none transition focus:border-cyan-400 disabled:cursor-not-allowed disabled:opacity-70"
-                />
-              </label>
+              {formData.location ? (
+                <label className="block text-sm text-slate-700">
+                  <span className="mb-2 block font-medium">Location</span>
+                  <input
+                    value={formData.location}
+                    onChange={(event) => setFormData((current) => ({ ...current, location: event.target.value }))}
+                    disabled={!isEditing}
+                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3 outline-none transition focus:border-cyan-400 disabled:cursor-not-allowed disabled:opacity-70"
+                  />
+                </label>
+              ) : null}
               <label className="block text-sm text-slate-700 md:col-span-2">
                 <span className="mb-2 block font-medium">Role detail</span>
                 <input
