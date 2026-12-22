@@ -1,5 +1,5 @@
 ﻿import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import ProfilePanel from '../../components/common/ProfilePanel';
 import SectionState from '../../components/common/SectionState';
 import DashboardRoleSwitcher from '../../components/common/DashboardRoleSwitcher';
@@ -86,7 +86,13 @@ function normalizeTourRequest(request: Record<string, unknown>): TourRequest {
 export default function GuideDashboardPage() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const [activeSection, setActiveSection] = useState<SectionKey>('Dashboard Overview');
+  const location = useLocation();
+  const [activeSection, setActiveSection] = useState<SectionKey>(() => {
+    const requestedSection = (location.state as { dashboardSection?: string } | null)?.dashboardSection;
+    return ['Dashboard Overview', 'Tour Requests', 'Upcoming Tours', 'Completed Tours', 'Earnings', 'Reviews', 'Availability Toggle', 'Notifications', 'Profile', 'Settings'].includes(requestedSection || '')
+      ? requestedSection as SectionKey
+      : 'Dashboard Overview';
+  });
   const [requests, setRequests] = useState<TourRequest[]>([]);
   const [isAvailable, setIsAvailable] = useState(true);
   const [availabilityLoading, setAvailabilityLoading] = useState(false);

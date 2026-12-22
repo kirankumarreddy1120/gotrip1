@@ -1,6 +1,9 @@
 import { useContext, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { AppContext } from '../../context/AppContext';
+import { useAuth } from '../../hooks/useAuth';
+import ProfileMenu from './ProfileMenu';
 
 const links = [
   { label: 'Destinations', href: '#destinations' },
@@ -12,11 +15,13 @@ const links = [
 ];
 
 export default function Navbar() {
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState('home');
   const { theme, setTheme } = useContext(AppContext);
+  const { isAuthenticated } = useAuth();
   const darkMode = theme === 'dark';
 
   useEffect(() => {
@@ -179,9 +184,9 @@ export default function Navbar() {
               {darkMode ? '☀️' : '🌙'}
             </motion.button>
 
-            {/* Login Button */}
-            <motion.a
-              href="/login"
+            {!isAuthenticated ? <motion.button
+              type="button"
+              onClick={() => navigate('/select-role')}
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
               className={`hidden rounded-full border px-5 py-2 text-sm font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950 sm:inline-flex ${
@@ -191,7 +196,7 @@ export default function Navbar() {
               }`}
             >
               Login
-            </motion.a>
+            </motion.button> : <ProfileMenu darkMode={darkMode} />}
 
             {/* Mobile Menu Button */}
             <motion.button
@@ -279,8 +284,12 @@ export default function Navbar() {
                   >
                     {darkMode ? 'Light Mode' : 'Dark Mode'}
                   </motion.button>
-                  <motion.a
-                    href="/login"
+                  {!isAuthenticated ? <motion.button
+                    type="button"
+                    onClick={() => {
+                      setOpen(false);
+                      navigate('/select-role');
+                    }}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.97 }}
                     className={`rounded-full px-4 py-2 text-sm font-semibold text-center ${
@@ -290,7 +299,7 @@ export default function Navbar() {
                     }`}
                   >
                     Login
-                  </motion.a>
+                  </motion.button> : null}
                 </motion.div>
               </div>
             </motion.div>

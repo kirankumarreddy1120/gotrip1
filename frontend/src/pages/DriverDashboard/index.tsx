@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import ProfilePanel from '../../components/common/ProfilePanel';
 import DashboardRoleSwitcher from '../../components/common/DashboardRoleSwitcher';
 import { getErrorMessage } from '../../lib/apiClient';
@@ -93,7 +93,13 @@ function normalizeRideRequest(request: Record<string, unknown>): RideRequest {
 export default function DriverDashboardPage() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const [activeSection, setActiveSection] = useState<SectionKey>('Dashboard Overview');
+  const location = useLocation();
+  const [activeSection, setActiveSection] = useState<SectionKey>(() => {
+    const requestedSection = (location.state as { dashboardSection?: string } | null)?.dashboardSection;
+    return ['Dashboard Overview', 'Ride Requests', 'Active Trips', 'Completed Trips', 'Earnings', 'Vehicle Details', 'Availability Toggle', 'Notifications', 'Profile', 'Settings'].includes(requestedSection || '')
+      ? requestedSection as SectionKey
+      : 'Dashboard Overview';
+  });
   const [requests, setRequests] = useState<RideRequest[]>([]);
   const [activeTrips, setActiveTrips] = useState<TripItem[]>([]);
   const [completedTrips, setCompletedTrips] = useState<TripItem[]>([]);

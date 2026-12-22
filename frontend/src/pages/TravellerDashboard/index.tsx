@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import DashboardLayout from '../../components/common/DashboardLayout';
 import ProfilePanel from '../../components/common/ProfilePanel';
 import { useAuth } from '../../hooks/useAuth';
@@ -35,7 +35,11 @@ const navigationItems: Array<{ label: SectionKey; icon: string }> = [
 export default function TravellerDashboardPage() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const [activeSection, setActiveSection] = useState<SectionKey>('Dashboard');
+  const location = useLocation();
+  const [activeSection, setActiveSection] = useState<SectionKey>(() => {
+    const requestedSection = (location.state as { dashboardSection?: string } | null)?.dashboardSection;
+    return navigationItems.some((item) => item.label === requestedSection) ? requestedSection as SectionKey : 'Dashboard';
+  });
   const [bookings, setBookings] = useState<TravellerBooking[]>([]);
   const [cancellingBookingId, setCancellingBookingId] = useState<string | null>(null);
   const { data: dashboardData, loading: dashboardLoading, error: dashboardError } = useTravellerApi({ request: travellerApi.getDashboard, dependencies: [] });

@@ -3,7 +3,6 @@ import { useForm } from 'react-hook-form';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import apiClient from '../../lib/apiClient';
-import { getRoleRedirectPath } from '../../lib/roleRedirect';
 
 interface LoginFormValues {
   email: string;
@@ -66,11 +65,6 @@ export default function LoginPage() {
 
       if (loginState?.redirectTo) {
         navigate(loginState.redirectTo, { state: loginState.bookingState });
-        return;
-      }
-
-      if (loginState?.explicitRoleSignIn) {
-        navigate(getRoleRedirectPath(user.role));
         return;
       }
 
