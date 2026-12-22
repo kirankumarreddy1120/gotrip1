@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { AppContext } from '../../context/AppContext';
 import { useAuth } from '../../hooks/useAuth';
-import ProfileMenu from './ProfileMenu';
+import ProfileDashboardLink from './ProfileDashboardLink';
 
 const links = [
   { label: 'Destinations', href: '#destinations' },
@@ -196,7 +196,7 @@ export default function Navbar() {
               }`}
             >
               Login
-            </motion.button> : <ProfileMenu darkMode={darkMode} />}
+            </motion.button> : <ProfileDashboardLink darkMode={darkMode} />}
 
             {/* Mobile Menu Button */}
             <motion.button
