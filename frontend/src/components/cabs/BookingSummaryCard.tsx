@@ -50,10 +50,9 @@ export default function BookingSummaryCard({ route, selectedCab, distanceFee, se
       <button
         type="button"
         onClick={onConfirm}
-        disabled={isConfirmed}
-        className={`mt-6 w-full rounded-full px-4 py-3 text-sm font-semibold transition ${isConfirmed ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950 hover:bg-cyan-400'}`}
+        className={`mt-6 w-full rounded-full px-4 py-3 text-sm font-semibold transition ${isConfirmed ? 'bg-cyan-600 text-white hover:bg-cyan-500' : 'bg-cyan-500 text-slate-950 hover:bg-cyan-400'}`}
       >
-        {isConfirmed ? 'Booking confirmed' : 'Continue to guide booking'}
+        {isConfirmed ? 'Booking confirmed · Continue' : 'Continue to guide booking'}
       </button>
 
       <div className="mt-4 rounded-2xl border border-white/10 bg-white/10 p-3 text-sm text-slate-300">
