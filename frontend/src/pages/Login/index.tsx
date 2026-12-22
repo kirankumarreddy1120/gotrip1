@@ -48,18 +48,7 @@ export default function LoginPage() {
       const loginState = location.state as {
         redirectTo?: string;
         bookingState?: Record<string, unknown>;
-        role?: string;
-        explicitRoleSignIn?: boolean;
       } | null;
-
-      if (loginState?.explicitRoleSignIn && loginState.role) {
-        const accountRole = user.role?.toString().toLowerCase();
-        const selectedRole = loginState.role.toLowerCase();
-        if (accountRole !== selectedRole) {
-          setError(`This account is registered as ${accountRole || 'another role'}. Choose the matching sign-in option.`);
-          return;
-        }
-      }
 
       login(user, accessToken, refreshToken);
 
