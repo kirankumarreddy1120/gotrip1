@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import QRCode from 'qrcode';
 import { useNotifications } from '../../context/NotificationContext';
 import { useApp } from '../../hooks/useApp';
 import { useTravellerApi, travellerApi } from '../../hooks/useTravellerApi';
 import { calculatePaymentBreakdown } from '../../utils/paymentFlow';
+import { createUpiPaymentUri } from '../../utils/upiPayment';
 
 interface PaymentSummaryState {
   selectedPlaces?: string[];
@@ -43,6 +45,8 @@ export default function PaymentPage() {
   const [cardNumber, setCardNumber] = useState('4242 4242 4242 4242');
   const [expiry, setExpiry] = useState('12/28');
   const [cvv, setCvv] = useState('123');
+  const [upiQrDataUrl, setUpiQrDataUrl] = useState('');
+  const [upiQrError, setUpiQrError] = useState('');
 
   const travelDays = useMemo(() => {
     const parsed = Number((state.tripDays ?? state.totalDays ?? '1 day').toString().match(/\d+/)?.[0] || '1');
@@ -55,6 +59,7 @@ export default function PaymentPage() {
   const paymentBreakdown = useMemo(() => calculatePaymentBreakdown({ cabCost, guideCost, hotelEstimate }), [cabCost, guideCost, hotelEstimate]);
   const gst = paymentBreakdown.gst;
   const grandTotal = paymentBreakdown.grandTotal;
+  const upiPaymentUri = useMemo(() => createUpiPaymentUri(grandTotal), [grandTotal]);
   const touristPlaceIds = useMemo(() => {
     const normalized = (((touristPlacesData as { success?: boolean; data?: Array<{ _id?: string }> } | undefined)?.data ?? (touristPlacesData as unknown as Array<{ _id?: string }> | undefined) ?? [])) as Array<{ _id?: string }>;
     const ids = normalized.map((place) => place._id).filter(Boolean) as string[];
@@ -68,6 +73,27 @@ export default function PaymentPage() {
 
   const source = routeSegments[0] ?? 'Hyderabad';
   const destination = routeSegments[routeSegments.length - 1] ?? 'Visakhapatnam';
+
+  useEffect(() => {
+    let isCurrent = true;
+    setUpiQrError('');
+    QRCode.toDataURL(upiPaymentUri, {
+      errorCorrectionLevel: 'M',
+      margin: 2,
+      width: 224,
+      color: { dark: '#0f172a', light: '#ffffff' }
+    })
+      .then((dataUrl) => {
+        if (isCurrent) setUpiQrDataUrl(dataUrl);
+      })
+      .catch(() => {
+        if (isCurrent) setUpiQrError('Unable to generate the UPI QR code.');
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [upiPaymentUri]);
 
   const openCheckout = () => {
     setCheckoutError('');
@@ -374,12 +400,17 @@ export default function PaymentPage() {
             {paymentMethod === 'UPI' ? (
               <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center">
                 <p className="text-sm font-semibold text-slate-800">Scan with any UPI app</p>
-                <img
-                  src="/trip-qr.png"
-                  alt="UPI payment QR code"
-                  className="mx-auto mt-4 h-56 w-56 rounded-xl border border-slate-200 bg-white p-2"
-                />
+                {upiQrDataUrl ? (
+                  <img
+                    src={upiQrDataUrl}
+                    alt={`UPI payment QR code for ₹${grandTotal.toLocaleString('en-IN')}`}
+                    className="mx-auto mt-4 h-56 w-56 rounded-xl border border-slate-200 bg-white p-2"
+                  />
+                ) : <p className="mx-auto mt-4 flex h-56 w-56 items-center justify-center rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-500">{upiQrError || 'Generating payment QR…'}</p>}
                 <p className="mt-3 text-xs text-slate-500">Amount: ₹{grandTotal.toLocaleString('en-IN')}</p>
+                <a href={upiPaymentUri} className="mt-3 inline-flex rounded-full bg-cyan-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-cyan-800">
+                  Open UPI app
+                </a>
               </div>
             ) : (
               <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
