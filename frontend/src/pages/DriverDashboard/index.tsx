@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ProfilePanel from '../../components/common/ProfilePanel';
+import DashboardRoleSwitcher from '../../components/common/DashboardRoleSwitcher';
 import { getErrorMessage } from '../../lib/apiClient';
 import { useApi } from '../../hooks/useApi';
 import { useAuth } from '../../hooks/useAuth';
@@ -659,6 +660,7 @@ export default function DriverDashboardPage() {
               <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">Hello, {user?.fullName || 'driver'}.</h1>
             </div>
             <div className="flex gap-2">
+              <DashboardRoleSwitcher />
               <button type="button" onClick={() => logout()} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
                 Logout
               </button>

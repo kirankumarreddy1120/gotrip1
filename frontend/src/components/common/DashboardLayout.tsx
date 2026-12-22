@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react';
+import DashboardRoleSwitcher from './DashboardRoleSwitcher';
 
 interface NavigationItem {
   label: string;
@@ -64,8 +65,11 @@ export default function DashboardLayout({
               <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-600">{headerEyebrow}</p>
               <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{headerTitle}</h1>
             </div>
-            <div className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-600">
-              {headerBadge}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-600">
+                {headerBadge}
+              </div>
+              <DashboardRoleSwitcher />
             </div>
           </div>
 

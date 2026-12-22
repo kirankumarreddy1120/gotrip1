@@ -193,16 +193,6 @@ export default function Navbar() {
               Login
             </motion.a>
 
-            {/* Sign Up Button */}
-            <motion.a
-              href="/register-selection"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              className="hidden rounded-full bg-gradient-to-r from-cyan-600 to-sky-700 px-6 py-2 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(6,182,212,0.5)] transition hover:shadow-[0_12px_32px_-8px_rgba(6,182,212,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950 sm:inline-flex"
-            >
-              Sign Up
-            </motion.a>
-
             {/* Mobile Menu Button */}
             <motion.button
               type="button"
@@ -300,14 +290,6 @@ export default function Navbar() {
                     }`}
                   >
                     Login
-                  </motion.a>
-                  <motion.a
-                    href="/register-selection"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.97 }}
-                    className="rounded-full bg-gradient-to-r from-cyan-600 to-sky-700 px-4 py-2.5 text-sm font-semibold text-white text-center"
-                  >
-                    Sign Up
                   </motion.a>
                 </motion.div>
               </div>
