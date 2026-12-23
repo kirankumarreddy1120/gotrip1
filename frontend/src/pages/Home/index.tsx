@@ -11,6 +11,7 @@ import StepItem from '../../components/landing/StepItem';
 import FAQItem from '../../components/landing/FAQItem';
 import ContactCard from '../../components/landing/ContactCard';
 import Footer from '../../components/landing/Footer';
+import AppQrCode from '../../components/landing/AppQrCode';
 import { mockServices } from '../../services/mockData';
 import { useAuth } from '../../hooks/useAuth';
 import { stateTouristPlaces } from '../../data/locationData';
@@ -254,7 +255,7 @@ const faqs = [
 
 export default function HomePage() {
   const navigate = useNavigate();
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated } = useAuth();
   const [activeCategory, setActiveCategory] = useState('All');
   const [activePackage, setActivePackage] = useState(0);
   const [activeReview, setActiveReview] = useState(0);
@@ -350,22 +351,6 @@ export default function HomePage() {
       state: {
         redirectTo: '/trip-planner',
         bookingState
-      }
-    });
-  };
-
-  const handleGuideProfile = () => {
-    const profileState = { dashboardSection: 'Profile' };
-
-    if (isAuthenticated && user?.role?.toLowerCase() === 'guide') {
-      navigate('/guide', { state: profileState });
-      return;
-    }
-
-    navigate('/login', {
-      state: {
-        redirectTo: '/guide',
-        bookingState: profileState
       }
     });
   };
@@ -567,9 +552,6 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <button onClick={handleGuideProfile} className="mt-6 w-full rounded-full bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-cyan-700">
-                    View Profile
-                  </button>
                 </div>
               </article>
             ))}
@@ -605,9 +587,6 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <button className="mt-6 w-full rounded-full bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-cyan-700">
-                  View Profile
-                </button>
               </article>
             ))}
           </div>
@@ -793,6 +772,7 @@ export default function HomePage() {
         </section>
       </main>
 
+      <AppQrCode />
       <Footer />
     </div>
   );
