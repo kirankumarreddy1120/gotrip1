@@ -19,4 +19,8 @@ test('createPaymentInvoice returns a PDF buffer for a payment', () => {
 
   assert.ok(Buffer.isBuffer(invoice));
   assert.equal(invoice.subarray(0, 4).toString(), '%PDF');
+  assert.ok(invoice.includes(Buffer.from('(GoTrip India)')));
+  assert.ok(invoice.includes(Buffer.from('(PAYMENT INVOICE)')));
+  assert.ok(invoice.includes(Buffer.from('(Asha Sharma)')));
+  assert.ok(invoice.includes(Buffer.from('(INR 1130.00)')));
 });

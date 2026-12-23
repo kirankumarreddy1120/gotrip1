@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useNotifications } from '../../context/NotificationContext';
 import { useApp } from '../../hooks/useApp';
 import { travellerApi } from '../../hooks/useTravellerApi';
+import { downloadTravelTicketPdf } from '../../utils/travelTicketPdf';
 
 interface BookingSuccessState {
   route?: string;
@@ -54,67 +55,40 @@ export default function BookingSuccessPage() {
     paymentId: state.paymentId ?? ''
   };
 
-  const downloadTextPdf = (filename: string, title: string, lines: string[]) => {
-    const escapePdfText = (value: string) => value.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
-    const stream = `BT
-/F1 12 Tf
-48 790 Td
-16 TL
-(${escapePdfText(title)}) Tj
-0 -30 Td
-` + lines.map((line) => `(${escapePdfText(line)}) Tj
-0 -20 Td
-`).join('');
-
-    const objects = [
-      '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
-      '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
-      '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n',
-      '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
-      `5 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}ET\nendstream\nendobj\n`
-    ];
-
-    let pdf = '%PDF-1.4\n';
-    const offsets = [0];
-    objects.forEach((object) => {
-      offsets.push(pdf.length);
-      pdf += object;
-    });
-    const xrefOffset = pdf.length;
-    pdf += `xref\n0 6\n0000000000 65535 f \n`;
-    for (let index = 1; index <= 5; index += 1) {
-      pdf += `${offsets[index].toString().padStart(10, '0')} 00000 n \n`;
-    }
-    pdf += `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
-
-    const blob = new Blob([pdf], { type: 'application/pdf' });
-    const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    link.click();
-    window.setTimeout(() => window.URL.revokeObjectURL(url), 1000);
-  };
-
   const handleDownloadTicket = () => {
-    downloadTextPdf(
+    downloadTravelTicketPdf(
       `ticket-${tripDetails.bookingId}.pdf`,
-      'GoTrip Travel Ticket',
+      'Travel Ticket',
+      tripDetails.bookingId,
       [
-        `Booking ID: ${tripDetails.bookingId}`,
-        `Route: ${tripDetails.route}`,
-        `Travel Date: ${tripDetails.travelDate}`,
-        `Duration: ${tripDetails.totalDays}`,
-        `Travellers: ${tripDetails.travellers}`,
-        `Cab: ${tripDetails.cab}`,
-        `Driver: ${tripDetails.driver}`,
-        `Guide: ${tripDetails.guide}`,
-        `Guide Language: ${tripDetails.language}`,
-        `Places: ${tripDetails.places.length > 0 ? tripDetails.places.join(', ') : 'As per itinerary'}`,
-        `Distance: ${tripDetails.totalDistance}`,
-        `Payment Method: ${tripDetails.paymentMethod}`,
-        `Amount Paid: INR ${tripDetails.amount.toLocaleString('en-IN')}`,
-        `Payment ID: ${tripDetails.paymentId || 'Paid'}`
+        {
+          title: 'Journey details',
+          rows: [
+            ['Route', tripDetails.route],
+            ['Travel date', tripDetails.travelDate],
+            ['Duration', tripDetails.totalDays],
+            ['Travellers', String(tripDetails.travellers)]
+          ]
+        },
+        {
+          title: 'Travel arrangements',
+          rows: [
+            ['Cab', tripDetails.cab],
+            ['Driver', tripDetails.driver],
+            ['Guide', tripDetails.guide],
+            ['Guide language', tripDetails.language],
+            ['Places', tripDetails.places.length > 0 ? tripDetails.places.join(', ') : 'As per itinerary'],
+            ['Distance', `${tripDetails.totalDistance} km`]
+          ]
+        },
+        {
+          title: 'Payment details',
+          rows: [
+            ['Payment method', tripDetails.paymentMethod],
+            ['Amount paid', `INR ${tripDetails.amount.toLocaleString('en-IN')}`],
+            ['Payment ID', tripDetails.paymentId || 'Paid']
+          ]
+        }
       ]
     );
     addNotification('Ticket downloaded', 'Your travel ticket with all trip details was downloaded.');
